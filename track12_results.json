@@ -17,7 +17,9 @@
       "0x00000000",
       "0xfeebd941"
     ],
-    "frozen_64r_digest_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512",
+    "frozen_64r_compression_state_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512",
+    "compression_state_note": "One 64-round compression-function output with feed-forward for a single 512-bit block; not a standards-compliant SHA-256 digest.",
+    "one_bit_flip_interpretation": "Hamming distance for one selected input pair; not a general avalanche measurement.",
     "one_bit_flip_final_hd": 120
   },
   "module_2_nsa_rotation_audit": {

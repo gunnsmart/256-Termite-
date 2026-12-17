@@ -1,12 +1,15 @@
 {
   "metadata": {
-    "track": "Track 14: Three Uncharted Mathematical Frontiers of SHA-256",
+    "track": "Track 14: Message-Schedule and ARX-Inspired Computational Explorations",
     "runtime_seconds": 57.785,
-    "methodology": "Pure Python 3.12 + C99/pthreads exact exhaustive verification & AlphaEvolve discovery"
+    "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",
+    "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",
+    "independent_reproduction_status": "pending"
   },
   "frontier_1_periodic_orbits": {
     "scan_seconds": 34.287,
-    "total_words_exhaustively_scanned": 4294967296,
+    "reported_scalar_states_in_scan_domain": 4294967296,
+    "independent_reproduction_status": "pending",
     "orbits_by_period": {
       "1": [
         {
@@ -15,7 +18,7 @@
             "0x00000000"
           ],
           "verified_64r_periodic": true,
-          "full_sha256_digest_hex": "da5698be17b9b46962335799779fbeca8ce5d491c0d26243bafef9ea1837a9d8"
+          "compression_state_hex": "da5698be17b9b46962335799779fbeca8ce5d491c0d26243bafef9ea1837a9d8"
         },
         {
           "minimal_period": 1,
@@ -23,7 +26,7 @@
             "0x97db56b0"
           ],
           "verified_64r_periodic": true,
-          "full_sha256_digest_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512"
+          "compression_state_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512"
         }
       ],
       "2": [],
@@ -37,7 +40,7 @@
             "0xd83bc021"
           ],
           "verified_64r_periodic": true,
-          "full_sha256_digest_hex": "b88de8f11ea7c036be21be44f198fbd812ea12aa141d713f84206eb07e345e90"
+          "compression_state_hex": "b88de8f11ea7c036be21be44f198fbd812ea12aa141d713f84206eb07e345e90"
         }
       ],
       "8": []
@@ -80,7 +83,7 @@
       ]
     }
   },
-  "frontier_2_arx_boiling_point": {
+  "frontier_2_finite_width_arx_spectral_statistics": {
     "runtime_seconds": 3.852,
     "c_vs_python_eig_cross_check_diff": 2.886579864025407e-15,
     "references": {
@@ -803,7 +806,7 @@
       }
     ]
   },
-  "frontier_3_autonomous_evolution": {
+  "frontier_3_heuristic_formula_search": {
     "runtime_seconds": 17.497,
     "train_pairs": 64,
     "unseen_test_pairs": 10000,
@@ -888,7 +891,7 @@
     },
     "hunt_3b_bitwise_carry_evolution": {
       "evals": 25000,
-      "breakthrough_milestones": [
+      "search_milestones": [
         {
           "evals": 401,
           "train_carry_hd": 6.641,

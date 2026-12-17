@@ -1,18 +1,16 @@
-"""Track 14: Three Uncharted Mathematical Frontiers of SHA-256.
+"""Track 14: Message-schedule and ARX-inspired computational explorations.
 
-Instead of re-auditing known properties, this track deploys high-throughput
-exact algebraic reduction, C-accelerated exact solvers, and autonomous
-AlphaEvolve / FunSearch discovery loops across three uncharted frontiers:
+This track contains three distinct research activities:
 
-  Frontier 1: Exhaustive 2^32 Map of SHA-256 Message-Schedule Periodic Orbits
-              (Periods 1, 2, 4, and 8 over 2^32..2^256-dimensional block space)
-              + Functional Graph Cycle Anatomy vs. Flajolet-Odlyzko Theory.
-  Frontier 2: Thermodynamic "Boiling Point" & 2D Phase Diagram of ARX Quantum Chaos
-              (Carry-Depth c vs. Rotation-Window k vs. Single MSB-LSB Bridge
-              across n = 6, 7, 8 + Von Neumann Entanglement Boiling Curves).
-  Frontier 3: Autonomous AlphaEvolve / FunSearch Cross-Ring Formula Discovery
-              (Evolving Bijective Encodings Phi(x) and Carry-Free Bitwise
-              Circuits from scratch, validated on 10,000 unseen 32-bit pairs).
+  Frontier 1: A reported full-domain scan of a 32-bit functional map derived
+              from the SHA-256 message-schedule recurrence (F^8(x) == x).
+              Independent reproduction of that scan is still pending.
+  Frontier 2: Finite-width ARX toy-model spectral statistics for n = 6, 7, 8.
+              These are numerical model experiments, not evidence of a
+              physical quantum effect or of SHA-256 cryptographic weakness.
+  Frontier 3: Local heuristic evolutionary search over candidate bijective
+              encodings and bitwise formulas. This is not the AlphaEvolve or
+              FunSearch service and does not establish a cryptographic result.
 """
 
 from __future__ import annotations
@@ -387,12 +385,12 @@ int main(void) {{
             w64 = expand_words_nsa(pack16(block16), 64)
             assert all(w64[i] == block16[i % 16] for i in range(64)), f"64-round verification failed for {hex_x}"
             assert all(w64[i] == w64[i % min_p] for i in range(64))
-            digest = state_hex(compress_nsa(pack16(block16), 64, feed_forward=True))
+            compression_state = state_hex(compress_nsa(pack16(block16), 64, feed_forward=True))
             orbits_by_p[min_p].append({
                 "minimal_period": min_p,
                 "canonical_pattern_hex": [f"0x{v:08x}" for v in canon],
                 "verified_64r_periodic": True,
-                "full_sha256_digest_hex": digest,
+                "compression_state_hex": compression_state,
             })
 
     # Re-confirm Track 12's Period-1 theorem and check functional-graph summary
@@ -428,7 +426,7 @@ int main(void) {{
             for orb in orbits_by_p[p]:
                 print(f"    -> DISCOVERED Period-{p} Orbit: {orb['canonical_pattern_hex']}")
         else:
-            print(f"    -> Exhaustively PROVEN: 0 Period-{p} orbits in all 2^{32*p} blocks!")
+            print(f"    -> Reported scan found 0 Period-{p} cycles; independent reproduction pending.")
     print(
         f"  [1B Functional Graph Anatomy] Non-bijective collisions in {m_samp:,} inputs = {actual_collisions:,} "
         f"(random-map expectation {exp_collisions:.1f}) | Mean tail rho={raw['mean_rho']:,.1f}, cycle lambda={raw['mean_lambda']:,.1f} "
@@ -437,7 +435,8 @@ int main(void) {{
 
     return {
         "scan_seconds": raw["scan_seconds"],
-        "total_words_exhaustively_scanned": 1 << 32,
+        "reported_scalar_states_in_scan_domain": 1 << 32,
+        "independent_reproduction_status": "pending",
         "orbits_by_period": {str(p): orbits_by_p[p] for p in (1, 2, 4, 8)},
         "node_counts_by_minimal_period": {str(p): p_counts[p] for p in (1, 2, 4, 8)},
         "functional_graph_anatomy": {
@@ -459,7 +458,7 @@ int main(void) {{
 
 
 # =============================================================================
-# Frontier 2: The Thermodynamic Boiling Point & 2D Phase Diagram of ARX Chaos
+# Frontier 2: Finite-Width ARX Toy-Model Spectral Statistics
 # =============================================================================
 def _add_carry_c(x: int, k: int, n: int, c: int) -> int:
     """Bijective n-bit addition where carry propagates ONLY across bits 0..c-1 (c=0 is XOR, c=n-1 is mod 2^n)."""
@@ -581,7 +580,7 @@ def _von_neumann_4_4(psi: list[float]) -> float:
 
 
 def run_frontier_2() -> dict[str, Any]:
-    print("\n=== FRONTIER 2: THERMODYNAMIC BOILING POINT & 2D PHASE DIAGRAM OF ARX QUANTUM CHAOS ===")
+    print("\n=== FRONTIER 2: FINITE-WIDTH ARX TOY-MODEL SPECTRAL STATISTICS ===")
     t0 = time.perf_counter()
 
     # Fast C Householder + TQLI symmetric eigensolver reading batch jobs over temp binary file
@@ -958,7 +957,7 @@ int main(void) {
 
 
 # =============================================================================
-# Frontier 3: Autonomous AlphaEvolve / FunSearch Cross-Ring Formula Discovery
+# Frontier 3: Local Heuristic Evolutionary Formula Search
 # =============================================================================
 def _apply_bijective_step(op: tuple[Any, ...], x: int) -> int:
     kind = op[0]
@@ -1083,7 +1082,7 @@ def _prog_to_symbolic(prog: list[tuple[str, int, int]]) -> str:
 
 
 def run_frontier_3() -> dict[str, Any]:
-    print("\n=== FRONTIER 3: AUTONOMOUS ALPHAEVOLVE / FUNSEARCH CROSS-RING FORMULA DISCOVERY ===")
+    print("\n=== FRONTIER 3: LOCAL HEURISTIC EVOLUTIONARY FORMULA SEARCH ===")
     t0 = time.perf_counter()
 
     data_rng = random.Random(2026)
@@ -1099,7 +1098,7 @@ def run_frontier_3() -> dict[str, Any]:
     te_s0_comm = [s0_big((x + y) & M32) ^ s0_big(x) ^ s0_big(y) for x, y in test_pairs]
 
     # -------------------------------------------------------------------------
-    # Hunt 3A: Autonomous Bijective Cross-Ring Encoding Evolution Phi(x)
+    # Hunt 3A: Heuristic search over bijective cross-ring encodings Phi(x)
     # -------------------------------------------------------------------------
     prim_pool: list[tuple[Any, ...]] = (
         [("shl_xor", k) for k in (1, 2, 3, 4, 5, 8)]
@@ -1222,7 +1221,7 @@ def run_frontier_3() -> dict[str, Any]:
     assert best_3a["test_e_joint"] < 8.85 and best_3a["test_e_joint"] < baseline_gray["test_e_joint"]
 
     # -------------------------------------------------------------------------
-    # Hunt 3B: Autonomous Pareto-Fusion AlphaEvolve Carry-Free Bitwise Discovery
+    # Hunt 3B: Heuristic Pareto search over carry-free bitwise formulas
     # -------------------------------------------------------------------------
     ops_3b = ("&", "|", "^", "<<")
     shifts_3b = (1, 2, 3, 4)
@@ -1457,7 +1456,7 @@ def run_frontier_3() -> dict[str, Any]:
         },
         "hunt_3b_bitwise_carry_evolution": {
             "evals": evals_3b,
-            "breakthrough_milestones": milestones_3b,
+            "search_milestones": milestones_3b,
             "human_baselines": human_baselines,
             "evolved_pareto_frontier": pareto_3b,
         },
@@ -1473,13 +1472,15 @@ def main() -> None:
 
     out = {
         "metadata": {
-            "track": "Track 14: Three Uncharted Mathematical Frontiers of SHA-256",
+            "track": "Track 14: Message-Schedule and ARX-Inspired Computational Explorations",
             "runtime_seconds": elapsed,
-            "methodology": "Pure Python 3.12 + C99/pthreads exact exhaustive verification & AlphaEvolve discovery",
+            "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",
+            "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",
+            "independent_reproduction_status": "pending",
         },
         "frontier_1_periodic_orbits": f1,
-        "frontier_2_arx_boiling_point": f2,
-        "frontier_3_autonomous_evolution": f3,
+        "frontier_2_finite_width_arx_spectral_statistics": f2,
+        "frontier_3_heuristic_formula_search": f3,
     }
     with open(OUT_JSON, "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=2, ensure_ascii=False)
