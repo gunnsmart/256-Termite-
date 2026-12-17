@@ -37,9 +37,9 @@ These entries describe the apparent subject of each track, not an endorsement th
 | 9 | ARX / 2-adic structures | Mathematical analysis of explicitly defined word functions and transformations. | A theorem about SHA-256 if the analyzed function differs from its exact ROTR/SHR operations. |
 | 10 | Hybrid ARX / group structure | Finite computational exploration of selected small instances. | A general group-theoretic theorem without a complete proof for the stated domain. |
 | 11 | Novel ARX geometry | Exploratory state-space and orbit experiments. | A weakness in standard SHA-256's specified initial value or full compression function. |
-| 12 | SHA-256 message-schedule analysis | Candidate fixed points and algebraic properties of the message-schedule recurrence. | A collision, preimage, second preimage, or practical attack on SHA-256. |
+| 12 | SHA-256 message-schedule analysis | An independent verifier enumerates all $2^{19}$ low-word prefixes for two modular equations and confirms the reported root sets; fixed-point and period-four schedule identities are checked separately. | A collision, preimage, second preimage, or practical attack on SHA-256. |
 | 13 | SHA-256X | Analysis of a custom, non-standard SHA-256-derived design. | Security equivalence to SHA-256 or evidence that SHA-256 itself is weak. |
-| 14 | Message-schedule periodic orbits | Candidate periodic sequences under a derived recurrence; reported exhaustive-search results require independent reproduction. | A cryptographic break. A schedule orbit is not a hash collision. |
+| 14 | Message-schedule periodic orbits | The named period-four seed passes a separate 64-word recurrence check. The broader reported $2^{32}$-input C/pthreads scan remains independently unverified. | A cryptographic break. A schedule orbit is not a hash collision. |
 | 15 | Evolutionary/differential search | Heuristic search for low-difference behavior in a reduced-round/custom experimental setting. | A practical collision, preimage, or second-preimage attack. Improved mean Hamming distance alone is not a break. |
 
 ## Specific interpretation rules
@@ -47,6 +47,8 @@ These entries describe the apparent subject of each track, not an endorsement th
 ### Message-schedule fixed points and periodic orbits
 
 A sequence satisfying the SHA-256 message-schedule recurrence is a property of the schedule expansion. It does not automatically constrain the 64-round compression output in a useful way. To make a cryptanalytic claim, show how the property propagates through the round function and feed-forward, quantify its probability or complexity, and provide a verifier for the resulting attack.
+
+The root verifier uses a documented bit-lifting reduction: each of the $2^{19}$ possible low-word prefixes determines at most one candidate upper 13-bit suffix for each equation. It checks the complete 32-bit modular equation before accepting a candidate. This is not a direct $2^{32}$-iteration loop, and it does not verify Track 14's separate C/pthreads orbit scan.
 
 If a script calls a compression output a "digest", clarify that it is not necessarily a standards-compliant SHA-256 digest. A complete SHA-256 hash requires the specified padding, message parsing, initial value, block processing, and output serialization.
 
