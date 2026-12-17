@@ -437,7 +437,8 @@ int main(void) {{
 
     return {
         "scan_seconds": raw["scan_seconds"],
-        "reported_scalar_states_in_scan_domain": 1 << 32,\n        "independent_reproduction_status": "pending",
+        "reported_scalar_states_in_scan_domain": 1 << 32,
+        "independent_reproduction_status": "pending",
         "orbits_by_period": {str(p): orbits_by_p[p] for p in (1, 2, 4, 8)},
         "node_counts_by_minimal_period": {str(p): p_counts[p] for p in (1, 2, 4, 8)},
         "functional_graph_anatomy": {
@@ -1475,7 +1476,9 @@ def main() -> None:
         "metadata": {
             "track": "Track 14: Three Uncharted Mathematical Frontiers of SHA-256",
             "runtime_seconds": elapsed,
-            "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",\n            "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",\n            "independent_reproduction_status": "pending",
+            "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",
+            "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",
+            "independent_reproduction_status": "pending",
         },
         "frontier_1_periodic_orbits": f1,
         "frontier_2_arx_boiling_point": f2,
