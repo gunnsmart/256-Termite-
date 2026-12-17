@@ -183,7 +183,7 @@ def run_module_1() -> dict[str, Any]:
     final_hd = sum((x ^ y).bit_count() for x, y in zip(da, db))
     print(
         f"  [1C 1-Bit Flip on Frozen Schedule] W[16..63] HD={w_diff_hd} bits | "
-        f"Final 64-round Digest HD={final_hd}/256 bits (K[r] + ARX core preserves full avalanche!)"
+        f"Final compression-state HD={final_hd}/256 bits (one selected pair; not evidence of general avalanche behavior)"
     )
     return {
         "fixed_point_search_ms": round(ms_fp, 1),
@@ -192,7 +192,9 @@ def run_module_1() -> dict[str, Any]:
         "annihilator_search_ms": round(ms_ann, 1),
         "unique_nonzero_annihilator_hex": "0xfeebd941",
         "all_annihilator_roots_hex": [f"0x{x:08x}" for x in ann_roots],
-        "frozen_64r_digest_hex": state_hex(da),
+        "frozen_64r_compression_state_hex": state_hex(da),
+        "compression_state_note": "One 64-round compression-function output with feed-forward for a single 512-bit block; not a standards-compliant SHA-256 digest.",
+        "one_bit_flip_interpretation": "Hamming distance for one selected input pair; not a general avalanche measurement.",
         "one_bit_flip_final_hd": final_hd,
     }
 
