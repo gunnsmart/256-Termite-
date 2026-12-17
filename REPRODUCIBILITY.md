@@ -10,52 +10,54 @@ Therefore:
 - A script's presence does not prove it was run against the current commit.
 - A timeout or missing output is inconclusive.
 - Exhaustive-search claims require independent verification of the search domain, loop coverage, completion, and result serialization.
-- The lightweight tests in `tests/` cover only selected message-schedule properties.
+- The lightweight tests cover selected schedule properties and the two modular-equation root enumerations described below.
 
 ## Run the independent checks
 
 Requirements: Python 3.10+ (standard library only).
 
-```bash
-python -m unittest discover -s tests -v
-```
+    python -m unittest discover -s tests -v
 
-These tests independently implement the SHA-256 small-sigma functions and message-schedule recurrence. They check:
-- The reported non-zero constant fixed point for a constant 16-word seed block.
-- The reported four-word periodic seed pattern against the recurrence.
-- The standard SHA-256 digest of the empty message using Python's `hashlib` (a sanity check of the local runtime, not of the research scripts).
+The standalone verifier can also be run directly to produce a JSON report:
 
-Passing these tests does not validate all track scripts, result JSON files, or any cryptanalytic attack.
+    python -m verification.verify_schedule_certificates
+
+The verifier does not import the Track 12 or Track 14 research scripts. It enumerates each of the $2^{19}$ low-word prefixes for the equations:
+
+- $C + \sigma_0(C) + \sigma_1(C) \equiv 0 \pmod{2^{32}}$
+- $2C + \sigma_0(C) + \sigma_1(C) \equiv 0 \pmod{2^{32}}$
+
+For each prefix, the first 13 output-bit constraints uniquely determine the upper 13 word bits under the documented ROTR/SHR bit dependency. The verifier then checks the complete 32-bit equation before retaining a root. It also verifies the reported four-word seed against all 64 words of the message-schedule recurrence.
+
+These checks do **not** reproduce Track 14's reported C/pthreads scan over all $2^{32}$ inputs, validate every result JSON, or establish a cryptanalytic attack. The tests also include Python's standard hashlib empty-message SHA-256 vector as a runtime sanity check, not as validation of the research scripts.
 
 ## Required manifest for future experiments
 
 Every new result file should record at least:
 
-```json
-{
-  "experiment_id": "unique-name",
-  "repository_commit": "full-git-commit-sha",
-  "script": "path/to/script.py",
-  "command": "exact command line",
-  "python_version": "exact version",
-  "dependencies": {"package": "exact version"},
-  "platform": "OS and version",
-  "hardware": "CPU/GPU model and memory",
-  "compiler": "name and exact version, or null",
-  "solver": "name and exact version, or null",
-  "parameters": {},
-  "random_seed": null,
-  "started_at_utc": "ISO-8601",
-  "finished_at_utc": "ISO-8601",
-  "exit_code": 0,
-  "status": "completed | failed | timeout | inconclusive",
-  "stdout_sha256": "hash of captured stdout",
-  "stderr_sha256": "hash of captured stderr",
-  "result_sha256": "hash of result artifact"
-}
-```
+    {
+      "experiment_id": "unique-name",
+      "repository_commit": "full-git-commit-sha",
+      "script": "path/to/script.py",
+      "command": "exact command line",
+      "python_version": "exact version",
+      "dependencies": {"package": "exact version"},
+      "platform": "OS and version",
+      "hardware": "CPU/GPU model and memory",
+      "compiler": "name and exact version, or null",
+      "solver": "name and exact version, or null",
+      "parameters": {},
+      "random_seed": null,
+      "started_at_utc": "ISO-8601",
+      "finished_at_utc": "ISO-8601",
+      "exit_code": 0,
+      "status": "completed | failed | timeout | inconclusive",
+      "stdout_sha256": "hash of captured stdout",
+      "stderr_sha256": "hash of captured stderr",
+      "result_sha256": "hash of result artifact"
+    }
 
-Do not use placeholder values in a published run manifest. If a field is not applicable or unavailable, use `null` and explain why.
+Do not use placeholder values in a published run manifest. If a field is not applicable or unavailable, use null and explain why.
 
 ## Independent verifier policy
 
@@ -76,7 +78,7 @@ For exhaustive scans, publish the exact domain partitioning, arithmetic width/ov
 - Associate every result JSON with the exact source commit and command used to generate it.
 - Add independent verifiers for reduced-round collision/preimage candidates.
 - Reproduce the reported R19 solver outcomes with exact solver versions and time limits.
-- Independently reproduce the full 32-bit periodic-orbit scan before presenting its counts as established.
+- Independently reproduce the full $2^{32}$-input Track 14 periodic-orbit scan before presenting its counts as established.
 - Review quantum resource estimates against a fully specified reversible circuit, including message schedule and uncomputation.
 - Add automated linting and type checks where appropriate.
 
