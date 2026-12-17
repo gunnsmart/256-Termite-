@@ -1,0 +1,250 @@
+{
+  "part_a": {
+    "m1_increment": {
+      "y_target": 0,
+      "solutions": [
+        9
+      ],
+      "null_dim_quantum_flag": 1,
+      "null_dim_classical_dephased": 1,
+      "p_solution_pct": 100.0,
+      "entropy_bits": 0.0,
+      "purity": 1.0,
+      "residual": 1.5750185521390436e-15,
+      "svd_ms": 9.65
+    },
+    "m0_increment": {
+      "y_target": 2,
+      "solutions": [],
+      "null_dim_quantum_flag": 16,
+      "null_dim_classical_dephased": 1,
+      "p_solution_pct": 0.0,
+      "entropy_bits": 4.0,
+      "purity": 0.0625,
+      "residual": 0.0,
+      "svd_ms": 6.39
+    },
+    "m2_increment": {
+      "y_target": 4,
+      "solutions": [
+        7,
+        12
+      ],
+      "null_dim_quantum_flag": 4,
+      "null_dim_classical_dephased": 2,
+      "p_solution_pct": 100.0,
+      "entropy_bits": 1.0,
+      "purity": 0.5,
+      "residual": 0.0,
+      "svd_ms": 8.39
+    },
+    "m1_flip_lsb": {
+      "y_target": 0,
+      "solutions": [
+        9
+      ],
+      "null_dim_quantum_flag": 99,
+      "null_dim_classical_dephased": 8,
+      "p_solution_pct": 6.67,
+      "entropy_bits": 3.9069,
+      "purity": 0.0667,
+      "residual": 0.0,
+      "svd_ms": 3.91
+    }
+  },
+  "part_b_traj": [
+    {
+      "t": 0,
+      "p_hit_pct": 6.25,
+      "purity": 1.0,
+      "entropy_bits": -0.0
+    },
+    {
+      "t": 1,
+      "p_hit_pct": 12.5,
+      "purity": 0.8906,
+      "entropy_bits": 0.3197
+    },
+    {
+      "t": 2,
+      "p_hit_pct": 18.75,
+      "purity": 0.7969,
+      "entropy_bits": 0.514
+    },
+    {
+      "t": 3,
+      "p_hit_pct": 25.0,
+      "purity": 0.7188,
+      "entropy_bits": 0.6561
+    },
+    {
+      "t": 4,
+      "p_hit_pct": 31.25,
+      "purity": 0.6562,
+      "entropy_bits": 0.7611
+    },
+    {
+      "t": 5,
+      "p_hit_pct": 37.5,
+      "purity": 0.6094,
+      "entropy_bits": 0.8359
+    },
+    {
+      "t": 6,
+      "p_hit_pct": 43.75,
+      "purity": 0.5781,
+      "entropy_bits": 0.8842
+    },
+    {
+      "t": 7,
+      "p_hit_pct": 50.0,
+      "purity": 0.5625,
+      "entropy_bits": 0.9079
+    },
+    {
+      "t": 8,
+      "p_hit_pct": 56.25,
+      "purity": 0.5625,
+      "entropy_bits": 0.9079
+    },
+    {
+      "t": 9,
+      "p_hit_pct": 62.5,
+      "purity": 0.5781,
+      "entropy_bits": 0.8842
+    },
+    {
+      "t": 10,
+      "p_hit_pct": 68.75,
+      "purity": 0.6094,
+      "entropy_bits": 0.8359
+    },
+    {
+      "t": 11,
+      "p_hit_pct": 75.0,
+      "purity": 0.6562,
+      "entropy_bits": 0.7611
+    },
+    {
+      "t": 12,
+      "p_hit_pct": 81.25,
+      "purity": 0.7188,
+      "entropy_bits": 0.6561
+    },
+    {
+      "t": 13,
+      "p_hit_pct": 87.5,
+      "purity": 0.7969,
+      "entropy_bits": 0.514
+    },
+    {
+      "t": 14,
+      "p_hit_pct": 93.75,
+      "purity": 0.8906,
+      "entropy_bits": 0.3197
+    },
+    {
+      "t": 15,
+      "p_hit_pct": 100.0,
+      "purity": 1.0,
+      "entropy_bits": -0.0
+    }
+  ],
+  "part_b_classical_entropy": [
+    4.0,
+    3.875,
+    3.703,
+    3.5,
+    3.274,
+    3.031,
+    2.772,
+    2.5,
+    2.217,
+    1.924,
+    1.622,
+    1.311,
+    0.993,
+    0.669,
+    0.337,
+    -0.0
+  ],
+  "part_c_scaling": [
+    {
+      "k": 2,
+      "n_states": 4,
+      "superop_dim": 16,
+      "steps_to_fixed_point": 3,
+      "markov_iter_ms": 0.07,
+      "quantum_svd_ms": 0.17,
+      "damped_m0_gap": 0.2928932188134524
+    },
+    {
+      "k": 3,
+      "n_states": 8,
+      "superop_dim": 64,
+      "steps_to_fixed_point": 7,
+      "markov_iter_ms": 0.01,
+      "quantum_svd_ms": 0.41,
+      "damped_m0_gap": 0.07612046748871326
+    },
+    {
+      "k": 4,
+      "n_states": 16,
+      "superop_dim": 256,
+      "steps_to_fixed_point": 15,
+      "markov_iter_ms": 0.02,
+      "quantum_svd_ms": 7.91,
+      "damped_m0_gap": 0.01921471959676957
+    },
+    {
+      "k": 5,
+      "n_states": 32,
+      "superop_dim": 1024,
+      "steps_to_fixed_point": 31,
+      "markov_iter_ms": 0.06,
+      "quantum_svd_ms": null,
+      "damped_m0_gap": 0.004815273327803071
+    },
+    {
+      "k": 6,
+      "n_states": 64,
+      "superop_dim": 4096,
+      "steps_to_fixed_point": 63,
+      "markov_iter_ms": 0.09,
+      "quantum_svd_ms": null,
+      "damped_m0_gap": 0.001204543794827595
+    },
+    {
+      "k": 8,
+      "n_states": 256,
+      "superop_dim": 65536,
+      "steps_to_fixed_point": 255,
+      "markov_iter_ms": 0.46,
+      "quantum_svd_ms": null,
+      "damped_m0_gap": 7.529816085549701e-05
+    },
+    {
+      "k": 10,
+      "n_states": 1024,
+      "superop_dim": 1048576,
+      "steps_to_fixed_point": 1023,
+      "markov_iter_ms": 2.82,
+      "quantum_svd_ms": null,
+      "damped_m0_gap": 4.70619042380882e-06
+    },
+    {
+      "k": 12,
+      "n_states": 4096,
+      "superop_dim": 16777216,
+      "steps_to_fixed_point": 4095,
+      "markov_iter_ms": 28.26,
+      "quantum_svd_ms": null,
+      "damped_m0_gap": 2.9413711777337426e-07
+    }
+  ],
+  "part_d_r19": {
+    "prefix_hex": "0x169",
+    "solutions": [],
+    "steps": 1024
+  }
+}
