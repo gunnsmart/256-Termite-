@@ -1,10 +1,16 @@
 """Independent, standard-library checks for selected message-schedule claims.
 
-These tests verify recurrence identities only. They do not validate a hash
-collision, preimage, second preimage, or an attack on full SHA-256.
+These tests verify recurrence identities and a separately implemented root
+enumerator. They do not validate a hash collision, preimage, second preimage,
+or an attack on full SHA-256.
 """
 import hashlib
 import unittest
+
+from verification.verify_schedule_certificates import (
+    enumerate_equation_roots,
+    verify_period_four_seed,
+)
 
 MASK = 0xFFFFFFFF
 
@@ -58,6 +64,21 @@ class MessageSchedulePropertyTests(unittest.TestCase):
         schedule = expand_schedule([period[i % 4] for i in range(16)])
         expected = [period[i % 4] for i in range(64)]
         self.assertEqual(schedule, expected)
+        self.assertTrue(verify_period_four_seed(tuple(period)))
+
+    def test_independent_19_bit_prefix_root_enumeration(self):
+        self.assertEqual(
+            enumerate_equation_roots(1),
+            (0x00000000, 0x97DB56B0),
+        )
+        self.assertEqual(
+            enumerate_equation_roots(2),
+            (0x00000000, 0xFEEBD941),
+        )
+
+    def test_verifier_rejects_unsupported_equation(self):
+        with self.assertRaises(ValueError):
+            enumerate_equation_roots(3)
 
     def test_standard_hashlib_sanity_check(self):
         self.assertEqual(
