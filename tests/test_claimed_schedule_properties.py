@@ -106,6 +106,11 @@ class MessageSchedulePropertyTests(unittest.TestCase):
             track14_results["metadata"]["independent_reproduction_status"],
             "pending",
         )
+        self.assertIn("frontier_2_finite_width_arx_spectral_statistics", track14_results)
+        self.assertIn("frontier_3_heuristic_formula_search", track14_results)
+        self.assertNotIn("frontier_2_arx_boiling_point", track14_results)
+        self.assertNotIn("frontier_3_autonomous_evolution", track14_results)
+        self.assertNotIn("breakthrough_milestones", track14_source)
         for orbits in track14_results["frontier_1_periodic_orbits"]["orbits_by_period"].values():
             for orbit in orbits:
                 self.assertIn("compression_state_hex", orbit)
