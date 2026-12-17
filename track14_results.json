@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "track": "Track 14: Three Uncharted Mathematical Frontiers of SHA-256",
+    "track": "Track 14: Message-Schedule and ARX-Inspired Computational Explorations",
     "runtime_seconds": 57.785,
     "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",
     "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",
@@ -83,7 +83,7 @@
     "reported_scalar_states_in_scan_domain": 4294967296,
     "independent_reproduction_status": "pending"
   },
-  "frontier_2_arx_boiling_point": {
+  "frontier_2_finite_width_arx_spectral_statistics": {
     "runtime_seconds": 3.852,
     "c_vs_python_eig_cross_check_diff": 2.886579864025407e-15,
     "references": {
@@ -806,7 +806,7 @@
       }
     ]
   },
-  "frontier_3_autonomous_evolution": {
+  "frontier_3_heuristic_formula_search": {
     "runtime_seconds": 17.497,
     "train_pairs": 64,
     "unseen_test_pairs": 10000,
@@ -891,44 +891,6 @@
     },
     "hunt_3b_bitwise_carry_evolution": {
       "evals": 25000,
-      "breakthrough_milestones": [
-        {
-          "evals": 401,
-          "train_carry_hd": 6.641,
-          "ops": 2,
-          "formula": "((y & x) << 1)"
-        },
-        {
-          "evals": 571,
-          "train_carry_hd": 4.938,
-          "ops": 5,
-          "formula": "(((((y & x) << 1) ^ (y & x)) | ((y & x) << 1)) << 1)"
-        },
-        {
-          "evals": 1371,
-          "train_carry_hd": 4.781,
-          "ops": 6,
-          "formula": "((y << 1) & ((((y & x) << 1) << 1) | ((y & x) << 1)))"
-        },
-        {
-          "evals": 2172,
-          "train_carry_hd": 4.5,
-          "ops": 8,
-          "formula": "((((y << 1) & ((((y & x) << 1) << 1) | ((y & x) << 1))) << 1) | ((y & x) << 1))"
-        },
-        {
-          "evals": 2355,
-          "train_carry_hd": 4.328,
-          "ops": 9,
-          "formula": "r2=(y & x); r3=(r2 << 1); r4=(r3 << 1); r5=(r4 | r3); r6=(y & r5); r7=(r6 & r5); r8=(r7 << 1); r9=(r8 | r3); r10=(r9 | r7)"
-        },
-        {
-          "evals": 14549,
-          "train_carry_hd": 2.203,
-          "ops": 14,
-          "formula": "r2=(y & x); r3=(r2 << 1); r4=(r3 << 1); r5=(r4 | r3); r6=(r5 & x); r7=(r6 << 1); r8=(r7 | r3); r9=(y & x); r10=(r9 << 1); r11=(r10 << 1); r12=(r11 | r10); r13=(r12 & y); r14=(r13 << 1); r15=(r14 | r8)"
-        }
-      ],
       "human_baselines": [
         {
           "label": "Human Order-0 (pure F2 linear)",
@@ -1339,6 +1301,44 @@
               8
             ]
           ]
+        }
+      ],
+      "search_milestones": [
+        {
+          "evals": 401,
+          "train_carry_hd": 6.641,
+          "ops": 2,
+          "formula": "((y & x) << 1)"
+        },
+        {
+          "evals": 571,
+          "train_carry_hd": 4.938,
+          "ops": 5,
+          "formula": "(((((y & x) << 1) ^ (y & x)) | ((y & x) << 1)) << 1)"
+        },
+        {
+          "evals": 1371,
+          "train_carry_hd": 4.781,
+          "ops": 6,
+          "formula": "((y << 1) & ((((y & x) << 1) << 1) | ((y & x) << 1)))"
+        },
+        {
+          "evals": 2172,
+          "train_carry_hd": 4.5,
+          "ops": 8,
+          "formula": "((((y << 1) & ((((y & x) << 1) << 1) | ((y & x) << 1))) << 1) | ((y & x) << 1))"
+        },
+        {
+          "evals": 2355,
+          "train_carry_hd": 4.328,
+          "ops": 9,
+          "formula": "r2=(y & x); r3=(r2 << 1); r4=(r3 << 1); r5=(r4 | r3); r6=(y & r5); r7=(r6 & r5); r8=(r7 << 1); r9=(r8 | r3); r10=(r9 | r7)"
+        },
+        {
+          "evals": 14549,
+          "train_carry_hd": 2.203,
+          "ops": 14,
+          "formula": "r2=(y & x); r3=(r2 << 1); r4=(r3 << 1); r5=(r4 | r3); r6=(r5 & x); r7=(r6 << 1); r8=(r7 | r3); r9=(y & x); r10=(r9 << 1); r11=(r10 << 1); r12=(r11 | r10); r13=(r12 & y); r14=(r13 << 1); r15=(r14 | r8)"
         }
       ]
     }
