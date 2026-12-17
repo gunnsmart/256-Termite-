@@ -4,9 +4,9 @@ Instead of re-auditing known properties, this track deploys high-throughput
 exact algebraic reduction, C-accelerated exact solvers, and autonomous
 AlphaEvolve / FunSearch discovery loops across three uncharted frontiers:
 
-  Frontier 1: Exhaustive 2^32 Map of SHA-256 Message-Schedule Periodic Orbits
-              (Periods 1, 2, 4, and 8 over 2^32..2^256-dimensional block space)
-              + Functional Graph Cycle Anatomy vs. Flajolet-Odlyzko Theory.
+  Frontier 1: Reported Full-Domain Scan of a 32-bit Functional Map Derived
+              from the SHA-256 Message-Schedule Recurrence (F^8(x) == x),
+              with independent reproduction still pending.
   Frontier 2: Thermodynamic "Boiling Point" & 2D Phase Diagram of ARX Quantum Chaos
               (Carry-Depth c vs. Rotation-Window k vs. Single MSB-LSB Bridge
               across n = 6, 7, 8 + Von Neumann Entanglement Boiling Curves).
