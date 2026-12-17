@@ -387,12 +387,12 @@ int main(void) {{
             w64 = expand_words_nsa(pack16(block16), 64)
             assert all(w64[i] == block16[i % 16] for i in range(64)), f"64-round verification failed for {hex_x}"
             assert all(w64[i] == w64[i % min_p] for i in range(64))
-            digest = state_hex(compress_nsa(pack16(block16), 64, feed_forward=True))
+            compression_state = state_hex(compress_nsa(pack16(block16), 64, feed_forward=True))
             orbits_by_p[min_p].append({
                 "minimal_period": min_p,
                 "canonical_pattern_hex": [f"0x{v:08x}" for v in canon],
                 "verified_64r_periodic": True,
-                "full_sha256_digest_hex": digest,
+                "compression_state_hex": compression_state,
             })
 
     # Re-confirm Track 12's Period-1 theorem and check functional-graph summary
@@ -428,7 +428,7 @@ int main(void) {{
             for orb in orbits_by_p[p]:
                 print(f"    -> DISCOVERED Period-{p} Orbit: {orb['canonical_pattern_hex']}")
         else:
-            print(f"    -> Exhaustively PROVEN: 0 Period-{p} orbits in all 2^{32*p} blocks!")
+            print(f"    -> Reported scan found 0 Period-{p} cycles; independent reproduction pending.")
     print(
         f"  [1B Functional Graph Anatomy] Non-bijective collisions in {m_samp:,} inputs = {actual_collisions:,} "
         f"(random-map expectation {exp_collisions:.1f}) | Mean tail rho={raw['mean_rho']:,.1f}, cycle lambda={raw['mean_lambda']:,.1f} "
@@ -437,7 +437,7 @@ int main(void) {{
 
     return {
         "scan_seconds": raw["scan_seconds"],
-        "total_words_exhaustively_scanned": 1 << 32,
+        "reported_scalar_states_in_scan_domain": 1 << 32,\n        "independent_reproduction_status": "pending",
         "orbits_by_period": {str(p): orbits_by_p[p] for p in (1, 2, 4, 8)},
         "node_counts_by_minimal_period": {str(p): p_counts[p] for p in (1, 2, 4, 8)},
         "functional_graph_anatomy": {
@@ -1475,7 +1475,7 @@ def main() -> None:
         "metadata": {
             "track": "Track 14: Three Uncharted Mathematical Frontiers of SHA-256",
             "runtime_seconds": elapsed,
-            "methodology": "Pure Python 3.12 + C99/pthreads exact exhaustive verification & AlphaEvolve discovery",
+            "methodology": "Pure Python 3.12 + C99/pthreads reported 32-bit functional-map scan and local evolutionary search",\n            "compression_output_semantics": "compression_state_hex is the one-block compression-function output with feed-forward; SHA-256 padding and full hash processing are not applied.",\n            "independent_reproduction_status": "pending",
         },
         "frontier_1_periodic_orbits": f1,
         "frontier_2_arx_boiling_point": f2,
