@@ -17,8 +17,10 @@
       "0x00000000",
       "0xfeebd941"
     ],
-    "frozen_64r_digest_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512",
-    "one_bit_flip_final_hd": 120
+    "one_bit_flip_final_hd": 120,
+    "frozen_64r_compression_state_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512",
+    "compression_state_note": "One 64-round compression-function output with feed-forward for a single 512-bit block; not a standards-compliant SHA-256 digest.",
+    "one_bit_flip_interpretation": "Hamming distance for one selected input pair; not a general avalanche measurement."
   },
   "module_2_nsa_rotation_audit": {
     "total_canonical_classes": 465,
@@ -129,7 +131,7 @@
         "otoc_curve": [
           {
             "round": 1,
-            "mean_hd": 2.0,
+            "mean_hd": 2,
             "otoc_norm": 0.0156,
             "cold_bits_pct": 99.2
           },
@@ -143,7 +145,7 @@
             "round": 3,
             "mean_hd": 20.82,
             "otoc_norm": 0.1627,
-            "cold_bits_pct": 91.0
+            "cold_bits_pct": 91
           },
           {
             "round": 4,
@@ -161,7 +163,7 @@
             "round": 6,
             "mean_hd": 82.4,
             "otoc_norm": 0.6437,
-            "cold_bits_pct": 50.0
+            "cold_bits_pct": 50
           },
           {
             "round": 7,
@@ -201,7 +203,7 @@
         "otoc_curve": [
           {
             "round": 1,
-            "mean_hd": 2.0,
+            "mean_hd": 2,
             "otoc_norm": 0.0156,
             "cold_bits_pct": 99.2
           },
@@ -221,7 +223,7 @@
             "round": 4,
             "mean_hd": 46.82,
             "otoc_norm": 0.3658,
-            "cold_bits_pct": 75.0
+            "cold_bits_pct": 75
           },
           {
             "round": 5,
@@ -273,7 +275,7 @@
         "otoc_curve": [
           {
             "round": 1,
-            "mean_hd": 2.0,
+            "mean_hd": 2,
             "otoc_norm": 0.0156,
             "cold_bits_pct": 99.2
           },
@@ -311,19 +313,19 @@
             "round": 7,
             "mean_hd": 128.54,
             "otoc_norm": 1.0042,
-            "cold_bits_pct": 0.0
+            "cold_bits_pct": 0
           },
           {
             "round": 8,
             "mean_hd": 128.63,
             "otoc_norm": 1.0049,
-            "cold_bits_pct": 0.0
+            "cold_bits_pct": 0
           },
           {
             "round": 10,
             "mean_hd": 128.04,
             "otoc_norm": 1.0003,
-            "cold_bits_pct": 0.0
+            "cold_bits_pct": 0
           }
         ]
       },
@@ -345,7 +347,7 @@
         "otoc_curve": [
           {
             "round": 1,
-            "mean_hd": 2.0,
+            "mean_hd": 2,
             "otoc_norm": 0.0156,
             "cold_bits_pct": 99.2
           },
@@ -359,7 +361,7 @@
             "round": 3,
             "mean_hd": 43.02,
             "otoc_norm": 0.3361,
-            "cold_bits_pct": 75.0
+            "cold_bits_pct": 75
           },
           {
             "round": 4,
@@ -389,13 +391,13 @@
             "round": 8,
             "mean_hd": 128.2,
             "otoc_norm": 1.0016,
-            "cold_bits_pct": 0.0
+            "cold_bits_pct": 0
           },
           {
             "round": 10,
             "mean_hd": 128.06,
             "otoc_norm": 1.0004,
-            "cold_bits_pct": 0.0
+            "cold_bits_pct": 0
           }
         ]
       }
