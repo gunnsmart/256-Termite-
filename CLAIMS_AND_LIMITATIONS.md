@@ -39,7 +39,7 @@ These entries describe the apparent subject of each track, not an endorsement th
 | 11 | Novel ARX geometry | Exploratory state-space and orbit experiments. | A weakness in standard SHA-256's specified initial value or full compression function. |
 | 12 | SHA-256 message-schedule analysis | An independent verifier enumerates all $2^{19}$ low-word prefixes for two modular equations and confirms the reported root sets; fixed-point and period-four schedule identities are checked separately. | A collision, preimage, second preimage, or practical attack on SHA-256. |
 | 13 | SHA-256X | Analysis of a custom, non-standard SHA-256-derived design. | Security equivalence to SHA-256 or evidence that SHA-256 itself is weak. |
-| 14 | Message-schedule periodic orbits | The named period-four seed passes a separate 64-word recurrence check. The broader reported $2^{32}$-input C/pthreads scan remains independently unverified. | A cryptographic break. A schedule orbit is not a hash collision. |
+| 14 | Schedule-map scan, finite-width ARX toy models, and local heuristic formula search | The named period-four seed passes a separate 64-word recurrence check. The reported 32-bit functional-map scan is pending independent reproduction; the other frontiers are finite-size numerical and heuristic experiments. | A cryptographic break, a physical quantum effect, or a result for standard SHA-256 beyond the checked schedule identities. |
 | 15 | Evolutionary/differential search | Heuristic search for low-difference behavior in a reduced-round/custom experimental setting. | A practical collision, preimage, or second-preimage attack. Improved mean Hamming distance alone is not a break. |
 
 ## Specific interpretation rules
