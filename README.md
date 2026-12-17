@@ -32,13 +32,17 @@ A fixed point or periodic orbit in the message-schedule recurrence is a structur
 
 ## Reproducibility
 
-Start with the lightweight independent checks:
+Run the standard-library checks:
 
-```bash
-python -m unittest discover -s tests -v
-```
+    python -m unittest discover -s tests -v
 
-The tests use only the Python standard library and check selected message-schedule identities independently of the exploratory scripts. Passing them verifies only those identities; it does not validate every track or establish cryptographic weakness.
+Run the standalone verifier to print its JSON report:
+
+    python -m verification.verify_schedule_certificates
+
+The verifier independently enumerates all $2^{19}$ low-word prefixes for each of two modular equations, constructs the forced upper 13 bits, and checks each complete 32-bit equation. It also checks the published four-word seed against all 64 words of the message-schedule recurrence.
+
+These checks cover only the stated equations and schedule seed. They do **not** reproduce Track 14's reported C/pthreads scan of all $2^{32}$ inputs, validate every result JSON, or establish a cryptanalytic attack.
 
 Track scripts may require additional dependencies, native compilers, SAT/SMT solvers, or substantial compute. Their exact requirements and execution status are not yet fully standardized. Do not assume that every result JSON can be regenerated with one command.
 
