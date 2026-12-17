@@ -1,0 +1,71 @@
+"""Independent, standard-library checks for selected message-schedule claims.
+
+These tests verify recurrence identities only. They do not validate a hash
+collision, preimage, second preimage, or an attack on full SHA-256.
+"""
+import hashlib
+import unittest
+
+MASK = 0xFFFFFFFF
+
+
+def rotr(x: int, n: int) -> int:
+    return ((x >> n) | (x << (32 - n))) & MASK
+
+
+def small_sigma0(x: int) -> int:
+    return rotr(x, 7) ^ rotr(x, 18) ^ (x >> 3)
+
+
+def small_sigma1(x: int) -> int:
+    return rotr(x, 17) ^ rotr(x, 19) ^ (x >> 10)
+
+
+def expand_schedule(first_16: list[int]) -> list[int]:
+    if len(first_16) != 16:
+        raise ValueError("SHA-256 schedule seed must contain exactly 16 words")
+    if any(not 0 <= x <= MASK for x in first_16):
+        raise ValueError("schedule words must be unsigned 32-bit integers")
+    words = list(first_16)
+    for t in range(16, 64):
+        value = (
+            words[t - 16]
+            + small_sigma0(words[t - 15])
+            + words[t - 7]
+            + small_sigma1(words[t - 2])
+        ) & MASK
+        words.append(value)
+    return words
+
+
+class MessageSchedulePropertyTests(unittest.TestCase):
+    def test_reported_nonzero_constant_fixed_point(self):
+        constant = 0x97DB56B0
+        self.assertEqual(
+            (constant + small_sigma0(constant) + small_sigma1(constant)) & MASK,
+            0,
+        )
+        schedule = expand_schedule([constant] * 16)
+        self.assertEqual(schedule, [constant] * 64)
+
+    def test_reported_period_four_seed(self):
+        period = [
+            0x90F0CD01,
+            0xD59A1EC4,
+            0xB74FDC28,
+            0xD83BC021,
+        ]
+        schedule = expand_schedule([period[i % 4] for i in range(16)])
+        expected = [period[i % 4] for i in range(64)]
+        self.assertEqual(schedule, expected)
+
+    def test_standard_hashlib_sanity_check(self):
+        self.assertEqual(
+            hashlib.sha256(b"").hexdigest(),
+            "e3b0c44298fc1c149afbf4c8996fb924"
+            "27ae41e4649b934ca495991b7852b855",
+        )
+
+
+if __name__ == "__main__":
+    unittest.main()
