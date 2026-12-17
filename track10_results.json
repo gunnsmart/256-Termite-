@@ -1,0 +1,332 @@
+{
+  "metadata": {
+    "track": "Track 10: Hybrid ARX Mathematical Structures & Exact-Invariant No-Go Theorem",
+    "runtime_seconds": 2.527,
+    "python_stdlib_only": true
+  },
+  "module_1_nogo_theorem": {
+    "n3_bfs": {
+      "no_rotr_order": 32,
+      "full_arx_order": 40320
+    },
+    "verified_dimensions": [
+      {
+        "n_bits": 3,
+        "n_states": 8,
+        "no_rotr_block_sizes": [
+          2,
+          4
+        ],
+        "arx_nontrivial_blocks": 0,
+        "primitive": true,
+        "constructed_transposition": [
+          [
+            0,
+            4
+          ],
+          [
+            4,
+            0
+          ]
+        ],
+        "group_proven": "S_8"
+      },
+      {
+        "n_bits": 4,
+        "n_states": 16,
+        "no_rotr_block_sizes": [
+          2,
+          4,
+          8
+        ],
+        "arx_nontrivial_blocks": 0,
+        "primitive": true,
+        "constructed_transposition": [
+          [
+            0,
+            8
+          ],
+          [
+            8,
+            0
+          ]
+        ],
+        "group_proven": "S_16"
+      },
+      {
+        "n_bits": 5,
+        "n_states": 32,
+        "no_rotr_block_sizes": [
+          2,
+          4,
+          8,
+          16
+        ],
+        "arx_nontrivial_blocks": 0,
+        "primitive": true,
+        "constructed_transposition": [
+          [
+            0,
+            16
+          ],
+          [
+            16,
+            0
+          ]
+        ],
+        "group_proven": "S_32"
+      },
+      {
+        "n_bits": 6,
+        "n_states": 64,
+        "no_rotr_block_sizes": [
+          2,
+          4,
+          8,
+          16,
+          32
+        ],
+        "arx_nontrivial_blocks": 0,
+        "primitive": true,
+        "constructed_transposition": [
+          [
+            0,
+            32
+          ],
+          [
+            32,
+            0
+          ]
+        ],
+        "group_proven": "S_64"
+      },
+      {
+        "n_bits": 8,
+        "n_states": 256,
+        "no_rotr_block_sizes": [
+          2,
+          4,
+          8,
+          16,
+          32,
+          64,
+          128
+        ],
+        "arx_nontrivial_blocks": 0,
+        "primitive": true,
+        "constructed_transposition": [
+          [
+            0,
+            128
+          ],
+          [
+            128,
+            0
+          ]
+        ],
+        "group_proven": "S_256"
+      }
+    ],
+    "n32_generalization": {
+      "group": "S_{2^32}",
+      "log10_order": 39507966976.346,
+      "exact_nontrivial_homomorphisms": 0,
+      "exact_invariant_partitions": 0
+    }
+  },
+  "module_2_fermat_mersenne_ring": {
+    "fermat_factors": [
+      3,
+      5,
+      17,
+      257,
+      65537
+    ],
+    "rotr_linearity_verified": 3000,
+    "carry_drop_verified": 3000,
+    "mod_distributions": {
+      "s0_plus(x) - x (No-XOR)": {
+        "mod3_pct": [
+          17.03,
+          16.52,
+          66.46
+        ],
+        "tvd3_pp": 33.12,
+        "tvd5_pp": 46.46,
+        "tvd17_pp": 0.91
+      },
+      "s0(x) - x      (Real XOR)": {
+        "mod3_pct": [
+          33.7,
+          32.87,
+          33.43
+        ],
+        "tvd3_pp": 0.47,
+        "tvd5_pp": 0.21,
+        "tvd17_pp": 0.56
+      },
+      "s1_plus(x) + x (No-XOR)": {
+        "mod3_pct": [
+          17.12,
+          16.59,
+          66.3
+        ],
+        "tvd3_pp": 32.96,
+        "tvd5_pp": 46.3,
+        "tvd17_pp": 1.03
+      },
+      "s1(x) + x      (Real XOR)": {
+        "mod3_pct": [
+          32.77,
+          33.54,
+          33.69
+        ],
+        "tvd3_pp": 0.56,
+        "tvd5_pp": 0.44,
+        "tvd17_pp": 1.02
+      }
+    },
+    "real_sha256_mod3_tvd_r1_r2": {
+      "r1_pp": 65.22,
+      "r2_pp": 0.54
+    }
+  },
+  "module_3_hilbert_quasi_invariant": {
+    "spectral_gaps": [
+      {
+        "n_bits": 4,
+        "n_states": 16,
+        "no_rotr_lambda2": 1.0,
+        "min_1rot_lambda2": 0.801947,
+        "min_1rot_gap": 0.198053,
+        "sha_3rot_lambda2": 0.861775,
+        "sha_3rot_gap": 0.138225,
+        "v2_feature_corrs": {
+          "cos_2pi_x_N": 0.8003,
+          "popcount": 0.0,
+          "mod3": 0.2276,
+          "lsb_parity": 0.0
+        }
+      },
+      {
+        "n_bits": 6,
+        "n_states": 64,
+        "no_rotr_lambda2": 1.0,
+        "min_1rot_lambda2": 0.916972,
+        "min_1rot_gap": 0.083028,
+        "sha_3rot_lambda2": 0.868165,
+        "sha_3rot_gap": 0.131835,
+        "v2_feature_corrs": {
+          "cos_2pi_x_N": 0.4983,
+          "popcount": 0.0272,
+          "mod3": 0.0648,
+          "lsb_parity": 0.0019
+        }
+      },
+      {
+        "n_bits": 8,
+        "n_states": 256,
+        "no_rotr_lambda2": 1.0,
+        "min_1rot_lambda2": 0.957025,
+        "min_1rot_gap": 0.042975,
+        "sha_3rot_lambda2": 0.941925,
+        "sha_3rot_gap": 0.058075,
+        "v2_feature_corrs": {
+          "cos_2pi_x_N": 0.3073,
+          "popcount": 0.1377,
+          "mod3": 0.0178,
+          "lsb_parity": 0.0059
+        }
+      }
+    ]
+  },
+  "module_4_signed_digit_automaton": {
+    "signed_digit_plus1_reps": [
+      {
+        "k_bits": 2,
+        "reps_for_plus1": 3
+      },
+      {
+        "k_bits": 4,
+        "reps_for_plus1": 5
+      },
+      {
+        "k_bits": 6,
+        "reps_for_plus1": 7
+      },
+      {
+        "k_bits": 8,
+        "reps_for_plus1": 9
+      }
+    ],
+    "sigma0_plus1_step": {
+      "samples": 50000,
+      "no_xor_distinct_diffs": 3,
+      "no_xor_entropy_bits": 0.807,
+      "no_xor_top_prob_pct": 75.36,
+      "real_xor_distinct_diffs": 4468,
+      "real_xor_entropy_bits": 6.641,
+      "real_xor_top_prob_pct": 7.13
+    }
+  },
+  "module_5_witt_lift_and_verdict": {
+    "csa_verified_trials": 10000,
+    "rotr_without_flush": [
+      {
+        "rot": 2,
+        "failure_pct": 68.58,
+        "mean_hamming_error_bits": 1.51
+      },
+      {
+        "rot": 13,
+        "failure_pct": 75.26,
+        "mean_hamming_error_bits": 2.01
+      },
+      {
+        "rot": 22,
+        "failure_pct": 74.64,
+        "mean_hamming_error_bits": 2.0
+      }
+    ],
+    "naive_xor_on_csa": {
+      "failure_pct": 99.98,
+      "mean_hamming_error_bits": 10.22
+    },
+    "naive_sigma0_on_csa": {
+      "failure_pct": 100.0,
+      "mean_hamming_error_bits": 14.03
+    },
+    "verdict_matrix": [
+      {
+        "candidate": "Exact Hybrid Homomorphism / Invariant Partition",
+        "promise": "Any non-trivial exact invariant or quotient structure over (+, XOR, ROTR)",
+        "empirical_result": "IMPOSSIBLE: Constructively proved G_n = S_{2^n} for n=3..8 and analytically G_32 = S_{2^32} (|G_32| ~ 10^3.95e+10)",
+        "killed_by": "Jordan's Theorem (1871): ROTR destroys 2-adic blocks while producing transposition (0, 2^31)"
+      },
+      {
+        "candidate": "1. Fermat-Mersenne Ring Z/(2^32 - 1)Z",
+        "promise": "ROTR becomes exact scalar multiply; 31 internal carries vanish",
+        "empirical_result": "Breaks Add-Rotate (TVD3=33.12 pp, 66.5% peak), but collapses to TVD3=0.47 pp on real Sigma0",
+        "killed_by": "XOR carries -2(x & y) defect that is non-linear mod 3, 5, 17, 257, 65537"
+      },
+      {
+        "candidate": "2. Optimal Hilbert Quasi-Invariant v_2",
+        "promise": "Best approximate non-constant observable across ALL of R^{2^n}",
+        "empirical_result": "No-ROTR lam2=1.000 -> 1-Rot lam2=0.957025 -> 3-Rot lam2=0.941925 (gap=0.058075)",
+        "killed_by": "3-rotation ARX expands spectral gap and decays all quasi-invariants as lambda_2^R"
+      },
+      {
+        "candidate": "3. Signed-Digit Carry Automaton ({-1,0,+1}^32)",
+        "promise": "Lossless carry preservation across + and XOR simultaneously",
+        "empirical_result": "No-XOR +1 step gives 3 diffs (0.807b) vs real Sigma0 gives 4,468 diffs (6.641b)",
+        "killed_by": "3-rotation XOR splits 1 input diff into thousands of active signed combinations per step"
+      },
+      {
+        "candidate": "4. Carry-Save / Witt Pair Lift (s, c)",
+        "promise": "O(1) carry-free addition via redundant (s, c) coordinates",
+        "empirical_result": "10,000/10,000 CSA exact, but ROTR fails 68.58%-74.64%, XOR fails 99.98%, Sigma0 fails 100.0% (14.03 err bits)",
+        "killed_by": "ROTR wraps bit boundaries and XOR interacts non-linearly with unresolved carry bits"
+      }
+    ]
+  }
+}

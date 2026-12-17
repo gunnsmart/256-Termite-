@@ -1,0 +1,1314 @@
+{
+  "metadata": {
+    "z3_version": "5.5.0",
+    "feed_forward": true,
+    "standard_secret_seed": 1337,
+    "standard_secret_w0_ascii": "LAB!"
+  },
+  "task1_r17_separation": {
+    "bridge_start": 2,
+    "bridge_words": "W[2..9]",
+    "formulas": {
+      "bridge_invariant": "(W_9 + a_2) mod 2^32 = C(S_10)",
+      "C_formula": "(t1_9 - t1_5 - Sigma1(e_9) - Ch(e_9, e_8, e_7) - K[9]) mod 2^32",
+      "a2_decomposition": "a_2 = (W_1 + rest(IV, W_0)) mod 2^32",
+      "rest_formula": "(h_1 + Sigma1(e_1) + Ch(e_1, f_1, g_1) + K[1] + Sigma0(a_1) + Maj(a_1, b_1, c_1)) mod 2^32, where S_1 = step_forward(IV, [W_0], 0)",
+      "isolated_equation": "(W_1 - sigma_0(W_1)) mod 2^32 = (W_0 - rest(IV, W_0) + C + sigma_1(W_14) - W_16) mod 2^32"
+    },
+    "empirical_trials": 200,
+    "step_backward_inverse_verified": true,
+    "w9_plus_a2_eq_C_fixed_s10_matches": 200,
+    "w9_plus_a2_eq_C_random_s10_matches": 200,
+    "a2_linear_in_w1_matches": 200,
+    "schedule_residue_identity_matches": 200,
+    "z3_universal_proofs": {
+      "w9_plus_a2_eq_C": {
+        "proved": true,
+        "negation_status": "unsat",
+        "elapsed_ms": 2.374
+      },
+      "a2_eq_w1_plus_rest": {
+        "proved": true,
+        "negation_status": "unsat",
+        "elapsed_ms": 0.918
+      },
+      "isolated_eq_algebraic": {
+        "proved": true,
+        "negation_status": "unsat",
+        "elapsed_ms": 37.57
+      },
+      "isolated_eq_end_to_end_bridge": {
+        "proved": true,
+        "negation_status": "unsat",
+        "elapsed_ms": 35.339
+      }
+    },
+    "standard_target_s17_hex": [
+      "0x0ba51bb9",
+      "0x738a063f",
+      "0xc5bd8c0d",
+      "0xbf718e56",
+      "0xe25491da",
+      "0x88916ed2",
+      "0xb9f1e2b9",
+      "0x4793d3cd"
+    ],
+    "standard_target_s10_for_zero_tail_hex": [
+      "0x09e41066",
+      "0x8cd6b44e",
+      "0x5577cb82",
+      "0x082bbed3",
+      "0x791953ba",
+      "0xa2132974",
+      "0x1bf143ca",
+      "0xaad381f7"
+    ],
+    "standard_target_C_for_zero_tail_hex": "0x8b974d73"
+  },
+  "task2_r17_benchmark_and_preimage": {
+    "benchmark_seed": 2026,
+    "benchmark_count": 20,
+    "timeout_ms": 5000,
+    "warmup": {
+      "rhs_hex": "0x12345678",
+      "status": "sat",
+      "w1_hex": "0x071f301c",
+      "solve_ms": 11.578
+    },
+    "summary": {
+      "sat_count": 15,
+      "unsat_count": 5,
+      "unknown_count": 0,
+      "sat_rate": 0.75,
+      "min_ms": 7.582,
+      "median_ms": 13.01,
+      "mean_ms": 13.632,
+      "max_ms": 22.672,
+      "sat_mean_ms": 13.035,
+      "sat_median_ms": 12.895,
+      "unsat_mean_ms": 15.424,
+      "unsat_median_ms": 17.38
+    },
+    "benchmark_trials": [
+      {
+        "index": 0,
+        "rhs_hex": "0x1e7ea419",
+        "status": "sat",
+        "w1_hex": "0x91770fd1",
+        "solve_ms": 9.549,
+        "verified": true
+      },
+      {
+        "index": 1,
+        "rhs_hex": "0x51c9bc70",
+        "status": "sat",
+        "w1_hex": "0xf3f4bec9",
+        "solve_ms": 12.895,
+        "verified": true
+      },
+      {
+        "index": 2,
+        "rhs_hex": "0x80a4df5a",
+        "status": "unsat",
+        "w1_hex": null,
+        "solve_ms": 17.38,
+        "verified": false
+      },
+      {
+        "index": 3,
+        "rhs_hex": "0xf38b2ffc",
+        "status": "unsat",
+        "w1_hex": null,
+        "solve_ms": 11.59,
+        "verified": false
+      },
+      {
+        "index": 4,
+        "rhs_hex": "0x8306d03b",
+        "status": "sat",
+        "w1_hex": "0x4164d3c1",
+        "solve_ms": 8.607,
+        "verified": true
+      },
+      {
+        "index": 5,
+        "rhs_hex": "0xa5aec797",
+        "status": "sat",
+        "w1_hex": "0x32dc444d",
+        "solve_ms": 15.651,
+        "verified": true
+      },
+      {
+        "index": 6,
+        "rhs_hex": "0xdc28ff90",
+        "status": "unsat",
+        "w1_hex": null,
+        "solve_ms": 10.696,
+        "verified": false
+      },
+      {
+        "index": 7,
+        "rhs_hex": "0xf3f49249",
+        "status": "unsat",
+        "w1_hex": null,
+        "solve_ms": 18.04,
+        "verified": false
+      },
+      {
+        "index": 8,
+        "rhs_hex": "0x1a466884",
+        "status": "sat",
+        "w1_hex": "0x124f5996",
+        "solve_ms": 15.646,
+        "verified": true
+      },
+      {
+        "index": 9,
+        "rhs_hex": "0xe255accb",
+        "status": "sat",
+        "w1_hex": "0x16320cd9",
+        "solve_ms": 22.672,
+        "verified": true
+      },
+      {
+        "index": 10,
+        "rhs_hex": "0x39292d22",
+        "status": "sat",
+        "w1_hex": "0x8ae7ffdf",
+        "solve_ms": 13.125,
+        "verified": true
+      },
+      {
+        "index": 11,
+        "rhs_hex": "0xe5121482",
+        "status": "sat",
+        "w1_hex": "0x9963613f",
+        "solve_ms": 9.405,
+        "verified": true
+      },
+      {
+        "index": 12,
+        "rhs_hex": "0x99dd251d",
+        "status": "sat",
+        "w1_hex": "0x224311a4",
+        "solve_ms": 7.582,
+        "verified": true
+      },
+      {
+        "index": 13,
+        "rhs_hex": "0x9f199504",
+        "status": "sat",
+        "w1_hex": "0x14ffd541",
+        "solve_ms": 15.389,
+        "verified": true
+      },
+      {
+        "index": 14,
+        "rhs_hex": "0x8e7aa6e9",
+        "status": "sat",
+        "w1_hex": "0x26634da0",
+        "solve_ms": 17.325,
+        "verified": true
+      },
+      {
+        "index": 15,
+        "rhs_hex": "0x6bad6be2",
+        "status": "unsat",
+        "w1_hex": null,
+        "solve_ms": 19.413,
+        "verified": false
+      },
+      {
+        "index": 16,
+        "rhs_hex": "0xc88b2875",
+        "status": "sat",
+        "w1_hex": "0x320aed6a",
+        "solve_ms": 8.889,
+        "verified": true
+      },
+      {
+        "index": 17,
+        "rhs_hex": "0x9293de8f",
+        "status": "sat",
+        "w1_hex": "0x046b8548",
+        "solve_ms": 15.839,
+        "verified": true
+      },
+      {
+        "index": 18,
+        "rhs_hex": "0x8c3d5f16",
+        "status": "sat",
+        "w1_hex": "0x660b4702",
+        "solve_ms": 12.392,
+        "verified": true
+      },
+      {
+        "index": 19,
+        "rhs_hex": "0xd7a7a3cc",
+        "status": "sat",
+        "w1_hex": "0xffbba06f",
+        "solve_ms": 10.563,
+        "verified": true
+      }
+    ],
+    "r17_second_preimage": {
+      "success": true,
+      "attempts_needed": 1,
+      "winning_z3_solve_ms": 18.342,
+      "total_z3_solve_ms": 18.342,
+      "bridge_reconstruct_us": 48.919,
+      "fixed_w10_to_w16": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "C_hex": "0x8b974d73",
+      "rest_hex": "0x7ad96290",
+      "rhs_hex": "0x10bdeae3",
+      "w0": 0,
+      "w0_hex": "0x00000000",
+      "w1": 2657396059,
+      "w1_hex": "0x9e64a55b",
+      "a2_hex": "0x193e07eb",
+      "w9_hex": "0x72594588",
+      "w9_plus_a2_hex": "0x8b974d73",
+      "w16_expanded_hex": "0x00000000",
+      "target17_hex": "75af02202ef1b4c4022c7f7f64c183903362e4592396d75ed975bc64a374a0e6",
+      "forged17_hex": "75af02202ef1b4c4022c7f7f64c183903362e4592396d75ed975bc64a374a0e6",
+      "digest_match": true,
+      "different_from_secret": true,
+      "secret_hex": [
+        "0x4c414221",
+        "0xecefe37b",
+        "0x888417a5",
+        "0xb5bab1cd",
+        "0x5da83cff",
+        "0x922badb0",
+        "0x95f628f2",
+        "0xbb5d75b8",
+        "0x2a6a7b5f",
+        "0xc6737b8b",
+        "0xd30a286e",
+        "0x5531ae6d",
+        "0x623a7a75",
+        "0xa28718e5",
+        "0xca2410fd",
+        "0x5c1ed35f"
+      ],
+      "full16_hex": [
+        "0x00000000",
+        "0x9e64a55b",
+        "0xde2172b2",
+        "0x14ec5ce3",
+        "0x1c02e91f",
+        "0xd1211da0",
+        "0x08053dce",
+        "0xf5b2f97d",
+        "0xe86126eb",
+        "0x72594588",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ]
+    },
+    "r17_attempts": [
+      {
+        "attempt": 1,
+        "w0": 0,
+        "w0_hex": "0x00000000",
+        "rest_hex": "0x7ad96290",
+        "rhs_hex": "0x10bdeae3",
+        "status": "sat",
+        "w1_hex": "0x9e64a55b",
+        "solve_ms": 18.342
+      }
+    ]
+  },
+  "task3_r18_r19_coupling": {
+    "tap_coverage": {
+      "R17": {
+        "rounds": 17,
+        "equations": {
+          "W_16": [
+            0,
+            1,
+            9,
+            14,
+            16
+          ]
+        },
+        "num_placements": 10,
+        "min_total_tap_incidences": 1,
+        "best_s_by_total_incidences": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_unique_taps": 1,
+        "best_s_by_unique_taps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_equations_hit": 1,
+        "placements": [
+          {
+            "s": 0,
+            "window": "W[0..7]",
+            "per_eq_hits": {
+              "W_16": [
+                0,
+                1
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              0,
+              1
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 1,
+            "window": "W[1..8]",
+            "per_eq_hits": {
+              "W_16": [
+                1
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              1
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 2,
+            "window": "W[2..9]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              9
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 3,
+            "window": "W[3..10]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              9
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 4,
+            "window": "W[4..11]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              9
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 5,
+            "window": "W[5..12]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              9
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 6,
+            "window": "W[6..13]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ]
+            },
+            "total_tap_incidences": 1,
+            "unique_tap_count": 1,
+            "unique_taps": [
+              9
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 7,
+            "window": "W[7..14]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              14
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 8,
+            "window": "W[8..15]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              14
+            ],
+            "equations_hit": 1
+          },
+          {
+            "s": 9,
+            "window": "W[9..16]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14,
+                16
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              9,
+              14,
+              16
+            ],
+            "equations_hit": 1
+          }
+        ]
+      },
+      "R18": {
+        "rounds": 18,
+        "equations": {
+          "W_16": [
+            0,
+            1,
+            9,
+            14,
+            16
+          ],
+          "W_17": [
+            1,
+            2,
+            10,
+            15,
+            17
+          ]
+        },
+        "num_placements": 11,
+        "min_total_tap_incidences": 2,
+        "best_s_by_total_incidences": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_unique_taps": 2,
+        "best_s_by_unique_taps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_equations_hit": 2,
+        "placements": [
+          {
+            "s": 0,
+            "window": "W[0..7]",
+            "per_eq_hits": {
+              "W_16": [
+                0,
+                1
+              ],
+              "W_17": [
+                1,
+                2
+              ]
+            },
+            "total_tap_incidences": 4,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              0,
+              1,
+              2
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 1,
+            "window": "W[1..8]",
+            "per_eq_hits": {
+              "W_16": [
+                1
+              ],
+              "W_17": [
+                1,
+                2
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              1,
+              2
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 2,
+            "window": "W[2..9]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                2
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              2,
+              9
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 3,
+            "window": "W[3..10]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              10
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 4,
+            "window": "W[4..11]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              10
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 5,
+            "window": "W[5..12]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              10
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 6,
+            "window": "W[6..13]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ]
+            },
+            "total_tap_incidences": 2,
+            "unique_tap_count": 2,
+            "unique_taps": [
+              9,
+              10
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 7,
+            "window": "W[7..14]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ],
+              "W_17": [
+                10
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              9,
+              10,
+              14
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 8,
+            "window": "W[8..15]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ],
+              "W_17": [
+                10,
+                15
+              ]
+            },
+            "total_tap_incidences": 4,
+            "unique_tap_count": 4,
+            "unique_taps": [
+              9,
+              10,
+              14,
+              15
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 9,
+            "window": "W[9..16]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14,
+                16
+              ],
+              "W_17": [
+                10,
+                15
+              ]
+            },
+            "total_tap_incidences": 5,
+            "unique_tap_count": 5,
+            "unique_taps": [
+              9,
+              10,
+              14,
+              15,
+              16
+            ],
+            "equations_hit": 2
+          },
+          {
+            "s": 10,
+            "window": "W[10..17]",
+            "per_eq_hits": {
+              "W_16": [
+                14,
+                16
+              ],
+              "W_17": [
+                10,
+                15,
+                17
+              ]
+            },
+            "total_tap_incidences": 5,
+            "unique_tap_count": 5,
+            "unique_taps": [
+              10,
+              14,
+              15,
+              16,
+              17
+            ],
+            "equations_hit": 2
+          }
+        ]
+      },
+      "R19": {
+        "rounds": 19,
+        "equations": {
+          "W_16": [
+            0,
+            1,
+            9,
+            14,
+            16
+          ],
+          "W_17": [
+            1,
+            2,
+            10,
+            15,
+            17
+          ],
+          "W_18": [
+            2,
+            3,
+            11,
+            16,
+            18
+          ]
+        },
+        "num_placements": 12,
+        "min_total_tap_incidences": 3,
+        "best_s_by_total_incidences": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_unique_taps": 3,
+        "best_s_by_unique_taps": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "min_equations_hit": 3,
+        "placements": [
+          {
+            "s": 0,
+            "window": "W[0..7]",
+            "per_eq_hits": {
+              "W_16": [
+                0,
+                1
+              ],
+              "W_17": [
+                1,
+                2
+              ],
+              "W_18": [
+                2,
+                3
+              ]
+            },
+            "total_tap_incidences": 6,
+            "unique_tap_count": 4,
+            "unique_taps": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 1,
+            "window": "W[1..8]",
+            "per_eq_hits": {
+              "W_16": [
+                1
+              ],
+              "W_17": [
+                1,
+                2
+              ],
+              "W_18": [
+                2,
+                3
+              ]
+            },
+            "total_tap_incidences": 5,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              1,
+              2,
+              3
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 2,
+            "window": "W[2..9]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                2
+              ],
+              "W_18": [
+                2,
+                3
+              ]
+            },
+            "total_tap_incidences": 4,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              2,
+              3,
+              9
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 3,
+            "window": "W[3..10]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ],
+              "W_18": [
+                3
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              3,
+              9,
+              10
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 4,
+            "window": "W[4..11]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ],
+              "W_18": [
+                11
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              9,
+              10,
+              11
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 5,
+            "window": "W[5..12]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ],
+              "W_18": [
+                11
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              9,
+              10,
+              11
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 6,
+            "window": "W[6..13]",
+            "per_eq_hits": {
+              "W_16": [
+                9
+              ],
+              "W_17": [
+                10
+              ],
+              "W_18": [
+                11
+              ]
+            },
+            "total_tap_incidences": 3,
+            "unique_tap_count": 3,
+            "unique_taps": [
+              9,
+              10,
+              11
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 7,
+            "window": "W[7..14]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ],
+              "W_17": [
+                10
+              ],
+              "W_18": [
+                11
+              ]
+            },
+            "total_tap_incidences": 4,
+            "unique_tap_count": 4,
+            "unique_taps": [
+              9,
+              10,
+              11,
+              14
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 8,
+            "window": "W[8..15]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14
+              ],
+              "W_17": [
+                10,
+                15
+              ],
+              "W_18": [
+                11
+              ]
+            },
+            "total_tap_incidences": 5,
+            "unique_tap_count": 5,
+            "unique_taps": [
+              9,
+              10,
+              11,
+              14,
+              15
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 9,
+            "window": "W[9..16]",
+            "per_eq_hits": {
+              "W_16": [
+                9,
+                14,
+                16
+              ],
+              "W_17": [
+                10,
+                15
+              ],
+              "W_18": [
+                11,
+                16
+              ]
+            },
+            "total_tap_incidences": 7,
+            "unique_tap_count": 6,
+            "unique_taps": [
+              9,
+              10,
+              11,
+              14,
+              15,
+              16
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 10,
+            "window": "W[10..17]",
+            "per_eq_hits": {
+              "W_16": [
+                14,
+                16
+              ],
+              "W_17": [
+                10,
+                15,
+                17
+              ],
+              "W_18": [
+                11,
+                16
+              ]
+            },
+            "total_tap_incidences": 7,
+            "unique_tap_count": 6,
+            "unique_taps": [
+              10,
+              11,
+              14,
+              15,
+              16,
+              17
+            ],
+            "equations_hit": 3
+          },
+          {
+            "s": 11,
+            "window": "W[11..18]",
+            "per_eq_hits": {
+              "W_16": [
+                14,
+                16
+              ],
+              "W_17": [
+                15,
+                17
+              ],
+              "W_18": [
+                11,
+                16,
+                18
+              ]
+            },
+            "total_tap_incidences": 7,
+            "unique_tap_count": 6,
+            "unique_taps": [
+              11,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "equations_hit": 3
+          }
+        ]
+      }
+    },
+    "r18_algebraic_inspection": {
+      "s3_W3_to_W10": {
+        "hit_words": [
+          "W_9",
+          "W_10"
+        ],
+        "w10_plus_a3_eq_C3_empirical": "200/200",
+        "w10_plus_a3_eq_C3_z3_proved": true,
+        "w10_plus_a3_eq_C3_z3_ms": 1.754,
+        "w9_closed_form": "W_9 = (D_3(S_11) - a_2 + Maj(a_5, a_4, a_3) - Ch(e_9, e_8, (a_3 + t1_6) mod 2^32)) mod 2^32",
+        "D3_formula": "(t1_9 - a_6 + Sigma0(a_5) - Sigma1(e_9) - K[9]) mod 2^32",
+        "w9_depends_on_S3_words": [
+          "a_s",
+          "b_s"
+        ],
+        "w10_depends_on_S3_words": [
+          "a_s"
+        ],
+        "w9_closed_form_empirical": "200/200",
+        "w9_closed_form_z3_proved": true,
+        "w9_closed_form_z3_ms": 1.669,
+        "w9_plus_a2_invariant_when_a3_fixed": "200/200",
+        "w9_plus_a2_changed_when_a3_varied": "200/200",
+        "separable": false,
+        "coupling_reason": "W_10 + a_3 = C_3(S_11) is strictly invariant, and W_9 drops 6 of 8 S_3 words (only a_3 and b_3 = a_2 remain, with no Sigma0/Sigma1 on a_3). However, Maj(a_5, a_4, a_3) and Ch(e_9, e_8, a_3 + t1_6) tie W_16 to a_3 = W_2 + rest_2(IV, W_0, W_1), while W_17 ties W_2 - sigma_0(W_2) back to W_1 and rest_2(IV, W_0, W_1), creating bidirectional coupling."
+      },
+      "s2_W2_to_W9": {
+        "hit_words": [
+          "W_2",
+          "W_9"
+        ],
+        "w9_plus_a2_eq_C2_z3_proved": true,
+        "w2_closed_form": "W_2 = (a_3(S_10) - rest_2(S_2)) mod 2^32",
+        "w2_plus_rest2_eq_a3_z3_proved": true,
+        "w2_plus_rest2_eq_a3_z3_ms": 1.232,
+        "w2_depends_on_S2_words": [
+          "a_s",
+          "b_s",
+          "c_s",
+          "e_s",
+          "f_s",
+          "g_s",
+          "h_s"
+        ],
+        "w9_depends_on_S2_words": [
+          "a_s"
+        ],
+        "separable": false,
+        "coupling_reason": "W_16 still isolates W_1 - sigma_0(W_1) = rhs(W_0, S_10, W_14, W_16) cleanly, so fixing W_0 and W[10..17] pins W_1 down (~1 solution), leaving W_17 (W_1 + sigma_0(a_3(S_10) - rest_2(IV, W_0, W_1)) + W_10 + sigma_1(W_15) = W_17) as an overdetermined 32-bit check (~2^-32 pass probability per candidate W_0). Freeing W_0 couples both equations through round 0 (S_1) and round 1 (rest_2)."
+      },
+      "all_tied_min_placements_state_sensitivity": {
+        "s=2": {
+          "W_2": [
+            "a_s",
+            "b_s",
+            "c_s",
+            "e_s",
+            "f_s",
+            "g_s",
+            "h_s"
+          ],
+          "W_9": [
+            "a_s"
+          ]
+        },
+        "s=3": {
+          "W_9": [
+            "a_s",
+            "b_s"
+          ],
+          "W_10": [
+            "a_s"
+          ]
+        },
+        "s=4": {
+          "W_9": [
+            "a_s",
+            "b_s",
+            "c_s"
+          ],
+          "W_10": [
+            "a_s",
+            "b_s"
+          ]
+        },
+        "s=5": {
+          "W_9": [
+            "a_s",
+            "b_s",
+            "c_s",
+            "d_s"
+          ],
+          "W_10": [
+            "a_s",
+            "b_s",
+            "c_s"
+          ]
+        },
+        "s=6": {
+          "W_9": [
+            "a_s",
+            "b_s",
+            "c_s",
+            "d_s",
+            "e_s"
+          ],
+          "W_10": [
+            "a_s",
+            "b_s",
+            "c_s",
+            "d_s"
+          ]
+        }
+      }
+    },
+    "target18_hex": "d85e9f91c70cca3eaff8f9b16b0d81472fd78bda7d59fa66a815487d15d2afd2",
+    "r18_z3_tests": [
+      {
+        "placement": "s=3 (W[3..10])",
+        "free_words": [
+          "W_1",
+          "W_2"
+        ],
+        "fixed_words": "W_0=0x00000000, W[11..17]=0",
+        "timeout_ms": 12000,
+        "status": "unknown",
+        "elapsed_ms": 12004.428,
+        "verified": false
+      },
+      {
+        "placement": "s=2 (W[2..9])",
+        "free_words": [
+          "W_0",
+          "W_1"
+        ],
+        "fixed_words": "W[10..17]=0",
+        "timeout_ms": 12000,
+        "status": "unknown",
+        "elapsed_ms": 12022.672,
+        "verified": false
+      },
+      {
+        "placement": "s=3 (W[3..10])",
+        "free_words": [
+          "W_0",
+          "W_1",
+          "W_2"
+        ],
+        "fixed_words": "W[11..17]=0",
+        "timeout_ms": 12000,
+        "status": "unknown",
+        "elapsed_ms": 12007.645,
+        "verified": false
+      }
+    ]
+  }
+}
