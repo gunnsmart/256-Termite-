@@ -26,7 +26,7 @@
             "0x97db56b0"
           ],
           "verified_64r_periodic": true,
-          "full_sha256_digest_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512"
+          "compression_state_hex": "953236cd0cde75b35b6214368ee80710784ee3a75889189b9b2a1a064f123512"
         }
       ],
       "2": [],
@@ -40,7 +40,7 @@
             "0xd83bc021"
           ],
           "verified_64r_periodic": true,
-          "full_sha256_digest_hex": "b88de8f11ea7c036be21be44f198fbd812ea12aa141d713f84206eb07e345e90"
+          "compression_state_hex": "b88de8f11ea7c036be21be44f198fbd812ea12aa141d713f84206eb07e345e90"
         }
       ],
       "8": []
