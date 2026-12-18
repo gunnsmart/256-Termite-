@@ -1,0 +1,805 @@
+{
+  "z3_version": "5.5.0",
+  "engines": [
+    "z3_native",
+    "z3_dimacs",
+    "cadical195",
+    "kissat"
+  ],
+  "secret_w0_hex": "0x4c414221",
+  "local_collisions": {
+    "r16_bubble": {
+      "rounds": 16,
+      "bubble_span": "r=0..8 (9 rounds)",
+      "coast_zero_states": "S_9..S_16 (8 consecutive rounds at 0/256)",
+      "erupt_round": 17,
+      "erupt_hd": 22,
+      "peak_hd": 15,
+      "peak_state_idx": 4,
+      "delta_w0_hex": "0x80000000",
+      "delta_w0_bits": 1,
+      "bridge_us": 36.02,
+      "digest_hex": "dd93eca681253a92fbe081c838bad98bd99fc15154f74b456717ad786e3372e2",
+      "m1_hex": [
+        "0x4c414221",
+        "0xecefe37b",
+        "0x888417a5",
+        "0xb5bab1cd",
+        "0x5da83cff",
+        "0x922badb0",
+        "0x95f628f2",
+        "0xbb5d75b8",
+        "0x2a6a7b5f",
+        "0xc6737b8b",
+        "0xd30a286e",
+        "0x5531ae6d",
+        "0x623a7a75",
+        "0xa28718e5",
+        "0xca2410fd",
+        "0x5c1ed35f"
+      ],
+      "m2_hex": [
+        "0xcc414221",
+        "0x0efbe1bb",
+        "0xee0adaa2",
+        "0xb5a2c7cd",
+        "0x3bc822bf",
+        "0x741faf70",
+        "0x15f628f2",
+        "0xbb5d75b8",
+        "0xaa6a7b5f",
+        "0xc6737b8b",
+        "0xd30a286e",
+        "0x5531ae6d",
+        "0x623a7a75",
+        "0xa28718e5",
+        "0xca2410fd",
+        "0x5c1ed35f"
+      ],
+      "state_hd": [
+        0,
+        2,
+        14,
+        14,
+        15,
+        14,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        22,
+        48,
+        72,
+        114
+      ],
+      "word_hd": [
+        1,
+        9,
+        16,
+        7,
+        11,
+        11,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        21,
+        17,
+        19
+      ]
+    },
+    "r17_bubble": {
+      "rounds": 17,
+      "bubble_span": "r=0..9 (10 rounds, ΔW[16]=0)",
+      "coast_zero_states": "S_10..S_17 (8 consecutive rounds at 0/256)",
+      "erupt_round": 18,
+      "erupt_hd": 36,
+      "peak_hd": 83,
+      "peak_state_idx": 5,
+      "delta_w0_hex": "0x80000000",
+      "delta_w0_bits": 1,
+      "solve_ms_pair": [
+        26.73,
+        22.63
+      ],
+      "digest_hex": "75af02202ef1b4c4022c7f7f64c183903362e4592396d75ed975bc64a374a0e6",
+      "m1_hex": [
+        "0x00000000",
+        "0x9e64a55b",
+        "0xde2172b2",
+        "0x14ec5ce3",
+        "0x1c02e91f",
+        "0xd1211da0",
+        "0x08053dce",
+        "0xf5b2f97d",
+        "0xe86126eb",
+        "0x72594588",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "m2_hex": [
+        "0x80000000",
+        "0x07cb8fbd",
+        "0xfec060a2",
+        "0x59f1d98f",
+        "0x9cfe8dae",
+        "0xc63b9be2",
+        "0x10e93c26",
+        "0x6110f377",
+        "0x6c5c18ab",
+        "0xe6e658e6",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "state_hd": [
+        0,
+        2,
+        37,
+        52,
+        73,
+        83,
+        68,
+        53,
+        32,
+        20,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        36,
+        72,
+        105
+      ],
+      "word_hd": [
+        1,
+        18,
+        8,
+        15,
+        14,
+        12,
+        12,
+        10,
+        13,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        13,
+        13,
+        16
+      ]
+    },
+    "r18_bubble": {
+      "rounds": 18,
+      "bubble_span": "r=0..10 (11 rounds, ΔW[16]=ΔW[17]=0)",
+      "coast_zero_states": "S_11..S_18 (8 consecutive rounds at 0/256)",
+      "erupt_round": 19,
+      "erupt_hd": 31,
+      "peak_hd": 92,
+      "peak_state_idx": 5,
+      "delta_w0_hex": "0x80000000",
+      "delta_w0_bits": 1,
+      "solve_ms_pair": [
+        22.97,
+        18.12
+      ],
+      "digest_hex": "d85e9f91c70cca3eaff8f9b16b0d81472fd78bda7d59fa66a815487d15d2afd2",
+      "m1_hex": [
+        "0x00000001",
+        "0x722baf93",
+        "0x316709b5",
+        "0x8f9bdc7b",
+        "0xa0fc4fec",
+        "0x864cf536",
+        "0x17d2ba09",
+        "0xcdddba89",
+        "0x32a56c48",
+        "0x3cba01d8",
+        "0xdfb0ecf1",
+        "0xb70c4316",
+        "0xb32d38c6",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "m2_hex": [
+        "0x80000001",
+        "0xac775d2e",
+        "0x0822329e",
+        "0xd0136f37",
+        "0xc174e2a9",
+        "0x6510e3df",
+        "0x7708b57d",
+        "0x6a622f22",
+        "0x2919993c",
+        "0xe06251fd",
+        "0xa1d52294",
+        "0xb70c4316",
+        "0xb32d38c6",
+        "0x00000000",
+        "0x00000000",
+        "0x00000000"
+      ],
+      "w11_hex": "0xb70c4316",
+      "w12_hex": "0xb32d38c6",
+      "state_hd": [
+        0,
+        2,
+        32,
+        63,
+        76,
+        92,
+        80,
+        65,
+        52,
+        34,
+        16,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        31,
+        71
+      ],
+      "word_hd": [
+        1,
+        21,
+        16,
+        16,
+        13,
+        17,
+        15,
+        21,
+        19,
+        14,
+        19,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        19,
+        15
+      ],
+      "also_matches_secret_target18": true
+    }
+  },
+  "shootout": [
+    {
+      "label": "forward_full_R5",
+      "vars": 7061,
+      "clauses": 37053,
+      "export_ms": 72.19,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 334,
+        "clauses": 1553,
+        "export_ms": 8.6,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "sat",
+          "solve_ms": 863.573,
+          "verified": true
+        },
+        "z3_dimacs": {
+          "status": "sat",
+          "solve_ms": 573.615,
+          "load_ms": 101.502,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "sat",
+          "solve_ms": 324.51,
+          "load_ms": 9.025,
+          "verified": true
+        },
+        "kissat": {
+          "status": "sat",
+          "solve_ms": 254.527,
+          "load_ms": 9.211,
+          "verified": true
+        }
+      }
+    },
+    {
+      "label": "forward_full_R6",
+      "vars": 10145,
+      "clauses": 54288,
+      "export_ms": 88.21,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 2451,
+        "clauses": 13097,
+        "export_ms": 30.1,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "timeout",
+          "solve_ms": 12012.325,
+          "verified": null
+        },
+        "z3_dimacs": {
+          "status": "timeout",
+          "solve_ms": 12007.437,
+          "load_ms": 103.434,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        },
+        "kissat": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        }
+      }
+    },
+    {
+      "label": "forward_full_R7",
+      "vars": 14095,
+      "clauses": 77043,
+      "export_ms": 171.4,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 6449,
+        "clauses": 35483,
+        "export_ms": 84.62,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "timeout",
+          "solve_ms": 12301.783,
+          "verified": null
+        },
+        "z3_dimacs": {
+          "status": "timeout",
+          "solve_ms": 12011.46,
+          "load_ms": 204.111,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        },
+        "kissat": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        }
+      }
+    },
+    {
+      "label": "single_w0_trunc32_R2",
+      "vars": 579,
+      "clauses": 2494,
+      "export_ms": 6.74,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 540,
+        "clauses": 2400,
+        "export_ms": 5.41,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "sat",
+          "solve_ms": 6180.166,
+          "verified": true
+        },
+        "z3_dimacs": {
+          "status": "sat",
+          "solve_ms": 4778.759,
+          "load_ms": 14.07,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "sat",
+          "solve_ms": 11571.395,
+          "load_ms": 1.302,
+          "verified": true
+        },
+        "kissat": {
+          "status": "sat",
+          "solve_ms": 10506.539,
+          "load_ms": 1.336,
+          "verified": true
+        }
+      }
+    },
+    {
+      "label": "single_w0_trunc32_R3",
+      "vars": 1591,
+      "clauses": 7839,
+      "export_ms": 18.34,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 1553,
+        "clauses": 7785,
+        "export_ms": 15.34,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "timeout",
+          "solve_ms": 12002.802,
+          "verified": null
+        },
+        "z3_dimacs": {
+          "status": "timeout",
+          "solve_ms": 12002.302,
+          "load_ms": 21.567,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        },
+        "kissat": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        }
+      }
+    },
+    {
+      "label": "univariate_r17_w_minus_sig0",
+      "vars": 171,
+      "clauses": 789,
+      "export_ms": 3.34,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 143,
+        "clauses": 748,
+        "export_ms": 1.89,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "sat",
+          "solve_ms": 23.23,
+          "verified": true
+        },
+        "z3_dimacs": {
+          "status": "sat",
+          "solve_ms": 14.937,
+          "load_ms": 11.066,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "sat",
+          "solve_ms": 11.113,
+          "load_ms": 0.275,
+          "verified": true
+        },
+        "kissat": {
+          "status": "sat",
+          "solve_ms": 12.458,
+          "load_ms": 0.29,
+          "verified": true
+        }
+      }
+    },
+    {
+      "label": "unabsorbed_R18_w1_w2",
+      "vars": 1698,
+      "clauses": 8906,
+      "export_ms": 15.6,
+      "trivial": null,
+      "eqs_cnf": {
+        "vars": 1605,
+        "clauses": 8627,
+        "export_ms": 11.8,
+        "trivial": null
+      },
+      "timeout_s": 12.0,
+      "solvers": {
+        "z3_native": {
+          "status": "timeout",
+          "solve_ms": 12002.356,
+          "verified": null
+        },
+        "z3_dimacs": {
+          "status": "timeout",
+          "solve_ms": 12001.944,
+          "load_ms": 21.845,
+          "verified": null
+        },
+        "cadical195": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        },
+        "kissat": {
+          "status": "timeout",
+          "solve_ms": 12000.0,
+          "load_ms": null,
+          "verified": null
+        }
+      }
+    }
+  ],
+  "r19": {
+    "target19_hex": "5a47dec329bc67af48140f2b18d9fb799b62c65779cea1e701d86b85e4723beb",
+    "unabsorbed_cnf": {
+      "vars": 4297,
+      "clauses": 24273,
+      "export_ms": 42.23
+    },
+    "double_absorption": {
+      "w13_hex": "0xc50ebea8",
+      "w12_hex": "0x5d576c1d",
+      "a5_eq_a6_hex": "0x8748d7d4",
+      "e10_hex": "0xffffffff",
+      "e9_hex": "0xba9c6c5d",
+      "c10_hex": "0x1571373d",
+      "c11_hex": "0x08f81142",
+      "verified_random_s4": 50,
+      "sensitivity": {
+        "W_9": [
+          "a_4",
+          "a_3",
+          "a_2"
+        ],
+        "W_10": [
+          "a_3"
+        ],
+        "W_11": [
+          "a_4"
+        ]
+      }
+    },
+    "triple_absorption": {
+      "found": true,
+      "solve_ms": 36.819,
+      "diff_bits_w15_0": 17,
+      "w15_hex": "0xbe1fd5aa",
+      "w14_hex": "0x6f33c368",
+      "w13_hex": "0x951eb452",
+      "w12_hex": "0xfe573636",
+      "a5_eq_a6_hex": "0x2838d3ce",
+      "e10_hex": "0xffffffff",
+      "e9_hex": "0x00000000",
+      "c10_hex": "0xdb18bde1",
+      "c11_hex": "0x16819acc",
+      "sensitivity": {
+        "W_9": [
+          "a_4",
+          "a_3",
+          "a_2"
+        ],
+        "W_10": [
+          "a_3"
+        ],
+        "W_11": [
+          "a_4"
+        ]
+      },
+      "quad_check_a5_zero": "unsat",
+      "quad_check_ms": 16.73
+    },
+    "runs": [
+      {
+        "label": "R19_double_abs_w1_w2_w3",
+        "vars": 4171,
+        "clauses": 23246,
+        "export_ms": 36.28,
+        "trivial": null,
+        "eqs_cnf": {
+          "vars": 4073,
+          "clauses": 23037,
+          "export_ms": 43.63,
+          "trivial": null
+        },
+        "timeout_s": 15.0,
+        "solvers": {
+          "z3_native": {
+            "status": "timeout",
+            "solve_ms": 15004.849,
+            "verified": null
+          },
+          "z3_dimacs": {
+            "status": "timeout",
+            "solve_ms": 15003.79,
+            "load_ms": 40.503,
+            "verified": null
+          },
+          "cadical195": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          },
+          "kissat": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          }
+        }
+      },
+      {
+        "label": "R19_double_abs_w0_to_w3",
+        "vars": 6957,
+        "clauses": 39340,
+        "export_ms": 72.45,
+        "trivial": null,
+        "eqs_cnf": {
+          "vars": 6848,
+          "clauses": 39196,
+          "export_ms": 65.21,
+          "trivial": null
+        },
+        "timeout_s": 15.0,
+        "solvers": {
+          "cadical195": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          },
+          "kissat": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          }
+        }
+      },
+      {
+        "label": "R19_triple_abs_w1_w2_w3",
+        "vars": 3946,
+        "clauses": 21769,
+        "export_ms": 31.03,
+        "trivial": null,
+        "eqs_cnf": {
+          "vars": 3825,
+          "clauses": 21488,
+          "export_ms": 30.26,
+          "trivial": null
+        },
+        "timeout_s": 15.0,
+        "solvers": {
+          "z3_native": {
+            "status": "timeout",
+            "solve_ms": 15005.286,
+            "verified": null
+          },
+          "z3_dimacs": {
+            "status": "timeout",
+            "solve_ms": 15003.046,
+            "load_ms": 39.834,
+            "verified": null
+          },
+          "cadical195": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          },
+          "kissat": {
+            "status": "timeout",
+            "solve_ms": 15000.0,
+            "load_ms": null,
+            "verified": null
+          }
+        }
+      }
+    ]
+  },
+  "eqs_results": {
+    "forward_full_R5_eqs": {
+      "vars": 326,
+      "clauses": 1516,
+      "export_ms": 11.11,
+      "solvers": {
+        "z3_dimacs": {
+          "status": "sat",
+          "solve_ms": 3.695
+        },
+        "cadical195": {
+          "status": "sat",
+          "solve_ms": 0.031
+        },
+        "kissat": {
+          "status": "sat",
+          "solve_ms": 0.013
+        }
+      }
+    },
+    "forward_full_R6_eqs": {
+      "vars": 2376,
+      "clauses": 12695,
+      "export_ms": 32.25,
+      "solvers": {
+        "z3_dimacs": {
+          "status": "sat",
+          "solve_ms": 41.947
+        },
+        "cadical195": {
+          "status": "sat",
+          "solve_ms": 8.971
+        },
+        "kissat": {
+          "status": "sat",
+          "solve_ms": 44.217
+        }
+      }
+    },
+    "forward_full_R7_eqs": {
+      "vars": 6419,
+      "clauses": 35392,
+      "export_ms": 82.06,
+      "solvers": {
+        "z3_dimacs": {
+          "status": "timeout",
+          "solve_ms": 12005.47
+        },
+        "cadical195": {
+          "status": "timeout",
+          "solve_ms": 12000.0
+        },
+        "kissat": {
+          "status": "timeout",
+          "solve_ms": 12000.0
+        }
+      }
+    }
+  }
+}
