@@ -1,0 +1,11 @@
+n= 8 rot=(2,5,shr1) R=0.968750 zero_frac=0.35938 max=4
+n=10 rot=(2,6,shr1) R=0.940430 zero_frac=0.34668 max=5
+n=12 rot=(3,7,shr1) R=1.332031 zero_frac=0.46045 max=12
+n=14 rot=(3,8,shr1) R=1.032837 zero_frac=0.37866 max=7
+n=16 rot=(4,9,shr2) R=0.921936 zero_frac=0.33534 max=6
+n=18 rot=(4,10,shr2) R=0.952652 zero_frac=0.34901 max=7
+n=20 rot=(4,11,shr2) R=0.972081 zero_frac=0.35735 max=8
+n=22 rot=(5,12,shr2) R=0.985082 zero_frac=0.36217 max=10
+n=24 rot=(5,14,shr2) R=0.977273 zero_frac=0.35924 max=9
+n=26 rot=(6,15,shr2) R=1.016751 zero_frac=0.37445 max=10
+n=28 rot=(6,16,shr3) R=0.998275 zero_frac=0.36724 max=11
