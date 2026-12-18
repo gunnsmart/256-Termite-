@@ -1,0 +1,419 @@
+{
+  "metadata": {
+    "track": "Track 11: Uncharted Mathematical Geometry of SHA-256's ARX Core",
+    "runtime_seconds": 11.215,
+    "python_stdlib_only": true
+  },
+  "discovery_1_curvature_theorem": {
+    "rotations": [
+      {
+        "rot_r": 2,
+        "samples": 50000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xc0000000",
+          "0xc0000001"
+        ],
+        "p_zero_emp_pct": 31.21,
+        "p_zero_theory_pct": 31.25,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 6,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xfc000000",
+          "0xfc000001"
+        ],
+        "p_zero_emp_pct": 25.25,
+        "p_zero_theory_pct": 25.3906,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 7,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xfe000000",
+          "0xfe000001"
+        ],
+        "p_zero_emp_pct": 25.79,
+        "p_zero_theory_pct": 25.1953,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 11,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xffe00000",
+          "0xffe00001"
+        ],
+        "p_zero_emp_pct": 24.7,
+        "p_zero_theory_pct": 25.0122,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 13,
+        "samples": 50000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xfff80000",
+          "0xfff80001"
+        ],
+        "p_zero_emp_pct": 24.85,
+        "p_zero_theory_pct": 25.0031,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 17,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xffff8000",
+          "0xffff8001"
+        ],
+        "p_zero_emp_pct": 24.91,
+        "p_zero_theory_pct": 25.001,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 18,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xffffc000",
+          "0xffffc001"
+        ],
+        "p_zero_emp_pct": 24.69,
+        "p_zero_theory_pct": 25.0016,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 19,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xffffe000",
+          "0xffffe001"
+        ],
+        "p_zero_emp_pct": 25.45,
+        "p_zero_theory_pct": 25.0031,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 22,
+        "samples": 50000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xfffffc00",
+          "0xfffffc01"
+        ],
+        "p_zero_emp_pct": 25.29,
+        "p_zero_theory_pct": 25.0244,
+        "closed_form_verified": 10000
+      },
+      {
+        "rot_r": 25,
+        "samples": 20000,
+        "distinct_values": 4,
+        "exact_4_values_hex": [
+          "0x00000000",
+          "0x00000001",
+          "0xffffff80",
+          "0xffffff81"
+        ],
+        "p_zero_emp_pct": 24.61,
+        "p_zero_theory_pct": 25.1953,
+        "closed_form_verified": 10000
+      }
+    ]
+  },
+  "discovery_2_rmt_quantum_chaos": {
+    "references": {
+      "poisson_r": 0.3863,
+      "goe_r": 0.5307,
+      "poisson_ps02_pct": 18.13,
+      "goe_ps02_pct": 3.09
+    },
+    "n7_four_corners": [
+      {
+        "corner": "1. No-ROTR (+, XOR -- 2-adic)",
+        "mean_gap_ratio_r": 0.0737,
+        "mean_small_gap_lt02_pct": 49.34,
+        "mean_distinct_eigs": 78.0
+      },
+      {
+        "corner": "2. No-XOR  (+, ROTR -- Fermat)",
+        "mean_gap_ratio_r": 0.3524,
+        "mean_small_gap_lt02_pct": 21.0,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "corner": "3. No-ADD  (XOR, ROTR -- F_2)",
+        "mean_gap_ratio_r": 0.4043,
+        "mean_small_gap_lt02_pct": 15.62,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "corner": "4. FULL ARX (+, XOR, 3-Rot)",
+        "mean_gap_ratio_r": 0.5271,
+        "mean_small_gap_lt02_pct": 5.38,
+        "mean_distinct_eigs": 128.0
+      }
+    ],
+    "n8_full_arx": {
+      "gap_ratio_r": 0.516,
+      "small_gap_lt02_pct": 6.27,
+      "distinct": 256
+    },
+    "phase_transition": [
+      {
+        "alpha": 0.0,
+        "mean_gap_ratio_r": 0.0737,
+        "mean_small_gap_lt02_pct": 48.5,
+        "mean_distinct_eigs": 78.0
+      },
+      {
+        "alpha": 0.01,
+        "mean_gap_ratio_r": 0.1457,
+        "mean_small_gap_lt02_pct": 48.03,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "alpha": 0.03,
+        "mean_gap_ratio_r": 0.2272,
+        "mean_small_gap_lt02_pct": 44.09,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "alpha": 0.08,
+        "mean_gap_ratio_r": 0.3204,
+        "mean_small_gap_lt02_pct": 31.5,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "alpha": 0.2,
+        "mean_gap_ratio_r": 0.4437,
+        "mean_small_gap_lt02_pct": 11.02,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "alpha": 0.5,
+        "mean_gap_ratio_r": 0.5401,
+        "mean_small_gap_lt02_pct": 4.41,
+        "mean_distinct_eigs": 128.0
+      },
+      {
+        "alpha": 1.0,
+        "mean_gap_ratio_r": 0.5218,
+        "mean_small_gap_lt02_pct": 5.35,
+        "mean_distinct_eigs": 128.0
+      }
+    ]
+  },
+  "discovery_3_harmonic_dark_states": {
+    "period1_verified": 100,
+    "period2_verified": 100,
+    "period4_verified": 100,
+    "thaw_curve_r16_to_r24": [
+      {
+        "round": 16,
+        "hd_from_frozen": 0
+      },
+      {
+        "round": 17,
+        "hd_from_frozen": 33
+      },
+      {
+        "round": 18,
+        "hd_from_frozen": 61
+      },
+      {
+        "round": 19,
+        "hd_from_frozen": 96
+      },
+      {
+        "round": 20,
+        "hd_from_frozen": 129
+      },
+      {
+        "round": 21,
+        "hd_from_frozen": 129
+      },
+      {
+        "round": 22,
+        "hd_from_frozen": 135
+      },
+      {
+        "round": 23,
+        "hd_from_frozen": 133
+      },
+      {
+        "round": 24,
+        "hd_from_frozen": 135
+      }
+    ],
+    "zero_k_64round_frozen_verified": true,
+    "toy16_constant_free_roots": [
+      "0x0",
+      "0x17e2",
+      "0x2fc4",
+      "0x5f88"
+    ]
+  },
+  "discovery_4_von_neumann_entanglement": {
+    "max_possible_bits": 4.0,
+    "rounds": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      8
+    ],
+    "entanglement_curves": {
+      "1. Pure XOR-const": [
+        {
+          "round": 0,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 1,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 2,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 3,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 4,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 6,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 8,
+          "s_vn_bits": 0.0
+        }
+      ],
+      "2. No-ROTR (2-adic +,XOR)": [
+        {
+          "round": 0,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 1,
+          "s_vn_bits": 0.9544
+        },
+        {
+          "round": 2,
+          "s_vn_bits": 1.6494
+        },
+        {
+          "round": 3,
+          "s_vn_bits": 2.1266
+        },
+        {
+          "round": 4,
+          "s_vn_bits": 2.3522
+        },
+        {
+          "round": 6,
+          "s_vn_bits": 2.7272
+        },
+        {
+          "round": 8,
+          "s_vn_bits": 3.2028
+        }
+      ],
+      "3. No-ADD (F2 XOR+3Rot)": [
+        {
+          "round": 0,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 1,
+          "s_vn_bits": 3.0
+        },
+        {
+          "round": 2,
+          "s_vn_bits": 2.0
+        },
+        {
+          "round": 3,
+          "s_vn_bits": 3.0
+        },
+        {
+          "round": 4,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 6,
+          "s_vn_bits": 2.0
+        },
+        {
+          "round": 8,
+          "s_vn_bits": 0.0
+        }
+      ],
+      "4. Full 3-Rot ARX": [
+        {
+          "round": 0,
+          "s_vn_bits": 0.0
+        },
+        {
+          "round": 1,
+          "s_vn_bits": 2.4286
+        },
+        {
+          "round": 2,
+          "s_vn_bits": 3.1897
+        },
+        {
+          "round": 3,
+          "s_vn_bits": 2.9165
+        },
+        {
+          "round": 4,
+          "s_vn_bits": 2.7743
+        },
+        {
+          "round": 6,
+          "s_vn_bits": 2.8474
+        },
+        {
+          "round": 8,
+          "s_vn_bits": 2.7772
+        }
+      ]
+    },
+    "random_perm_baseline_bits": 2.897
+  }
+}
